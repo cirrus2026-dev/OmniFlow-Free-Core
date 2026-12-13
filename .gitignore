@@ -1,0 +1,28 @@
+# Dependencies & build artifacts
+node_modules/
+gateway/node_modules/
+dist/
+
+# Secrets, environment & backups
+.env
+.env.*
+gateway/.env
+gateway/.env.*
+*.bak
+*.log
+logs/
+*.pem
+*.key
+.keys/
+gateway/images_web/
+
+# Runtime databases, customer data & local tools
+data/
+gateway/data/
+uploads/
+node-runtime/
+tools/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite

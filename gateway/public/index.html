@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="th" class="dark" data-skin="zinc-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniFlow Enterprise — Production Engine (shadcn-admin 2.2.1)</title>
+  <link rel="icon" type="image/png" href="/logo.png?v=5" />
+  <script src="/modules/ui-security-bridge.js"></script>
+  <script src="/modules/ui-dom-xss-guard.js"></script>
+  <link rel="stylesheet" href="/css/v2-ui-polish.css" />
+
+  <!-- Google Fonts: Inter, JetBrains Mono & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GridStack.js v10 via CDN (Direct Drag & Resize Manipulation) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@10.3.1/dist/gridstack.min.css" integrity="sha384-3466xzONp5jWI9wRY4i5C4LQqPF7wQiNl2TPqqWNEKMxqleN1p3y+uCjs5rObTFv" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/gridstack@10.3.1/dist/gridstack-all.js" integrity="sha384-nK6N0YlXqSXYT4GJKLD6y4mPJ9w1v9DtgfsQHqltu+OHCjpKMRZ2koek3LRIcbCK" crossorigin="anonymous"></script>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            aether: {
+              bg: '#050814',
+              panel: '#0a1024',
+              card: '#0e1630',
+              border: '#1b2852',
+              cyan: '#00f0ff',
+              purple: '#a855f7',
+              indigo: '#6366f1',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              rose: '#f43f5e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN (Pinned + SRI) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="/css/ui-theme-skins.css" />
+  <link rel="stylesheet" href="/css/ui-components.css" />
+  <link rel="stylesheet" href="/css/ui-grid-nav.css" />
+  <script>
+    (function () {
+      let navLayout = 'sidebar';
+      let barStyle = 'minimal';
+      try {
+        const direct = localStorage.getItem('omniflow_nav_layout_v1');
+        if (direct === 'topbar' || direct === 'sidebar') {
+          navLayout = direct;
+        } else {
+          const cfg = JSON.parse(localStorage.getItem('omniflow_theme_config_v1') || '{}');
+          if (cfg.navLayout === 'topbar' || cfg.navLayout === 'sidebar') navLayout = cfg.navLayout;
+        }
+        const directBar = localStorage.getItem('omniflow_bar_style_v1');
+        if (directBar === 'classic' || directBar === 'minimal') {
+          barStyle = directBar;
+        } else {
+          const cfg2 = JSON.parse(localStorage.getItem('omniflow_theme_config_v1') || '{}');
+          if (cfg2.barStyle === 'classic' || cfg2.barStyle === 'minimal') barStyle = cfg2.barStyle;
+        }
+      } catch {}
+      document.documentElement.setAttribute('data-nav-layout', navLayout);
+      document.documentElement.setAttribute('data-bar-style', navLayout === 'sidebar' ? 'minimal' : barStyle);
+      try {
+        const themeCfg = JSON.parse(localStorage.getItem('omniflow_theme_config_v1') || '{}');
+        const hex = String(themeCfg.backdropHex || '').trim();
+        let isLight = localStorage.getItem('omniflow_ep2_skin_v1') === 'clean-light';
+        if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+          const r = parseInt(hex.slice(1, 3), 16) / 255;
+          const g = parseInt(hex.slice(3, 5), 16) / 255;
+          const b = parseInt(hex.slice(5, 7), 16) / 255;
+          isLight = (0.2126 * r + 0.7152 * g + 0.0722 * b) > 0.55;
+        }
+        document.documentElement.setAttribute('data-skin', isLight ? 'clean-light' : 'zinc-dark');
+        document.documentElement.classList.toggle('dark', !isLight);
+      } catch {}
+    })();
+  </script>
+<script>window.__OMNIFLOW_EDITION__="free_lifetime";window.__OMNIFLOW_MAX_SHOPS__=1;</script>
+</head>
+<body class="antialiased min-h-screen flex">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileSidebarBackdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT SIDEBAR (shadcn-admin 2.2.1 Grouped Navigation) -->
+  <!-- ===================================================================== -->
+  <aside id="enterpriseSidebar" class="sh-sidebar fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 flex flex-col justify-between p-3.5 transition-all duration-200 -translate-x-full lg:translate-x-0">
+    <div class="flex flex-col min-h-0 overflow-y-auto pr-0.5">
+      <!-- Brand Identity ( Minimal Circular Logo & Classic Frame Support) -->
+      <div class="flex items-center justify-between gap-2 px-1.5 py-2 mb-4 rounded-xl hover:opacity-95 transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="bar-logo-frame w-[3.75rem] h-[3.75rem] flex items-center justify-center shrink-0 bg-transparent border-0">
+            <img src="/logo.png?v=5" alt="OmniFlow" class="w-full h-full object-contain" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'font-bold text-xs text-cyan-400\'>OF</span>'" />
+          </div>
+          <div class="sidebar-label min-w-0">
+            <h1 class="text-lg font-extrabold tracking-wide truncate leading-tight">
+              Omni<span class="text-cyan-400 text-glow-cyan">Flow</span>
+            </h1>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1 opacity-70 hover:opacity-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Group 1: Core Operations (100% Real Port 4001) -->
+      <div class="sidebar-group-title text-[10px] font-mono font-semibold uppercase tracking-wider opacity-60 px-2 mb-1.5">Core Operations</div>
+      <nav id="primarySidebarNav" class="space-y-1 mb-5">
+        <button id="tabBtnDashboard" type="button" data-view="dashboard" onclick="switchView('dashboard')" class="sh-nav-item active" title="ศูนย์บัญชาการ (GridStack)">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">ศูนย์บัญชาการ</span>
+          </span>
+        </button>
+
+        <button id="tabBtnInbox" type="button" data-view="inbox" onclick="switchView('inbox')" class="sh-nav-item" title="ห้องแชทรวมศูนย์ (Omnichannel)">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="messages-square" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">ห้องแชทรวมศูนย์</span>
+          </span>
+          <span class="sidebar-badge flex items-center gap-1">
+            <span id="navUnreadBadge" class="hidden px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-rose-500 text-white">0</span>
+          </span>
+        </button>
+
+        <button id="tabBtnOrdersNative" type="button" data-view="orders_ent" onclick="switchView('orders_ent')" class="sh-nav-item" title="ทะเบียนออเดอร์ & ลูกค้า">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">ออเดอร์ &amp; ลูกค้า</span>
+          </span>
+          <span class="sidebar-badge flex items-center gap-1">
+            <span id="sidebarPendingOrdersBadge" class="hidden px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-amber-500 text-zinc-950">0</span>
+          </span>
+        </button>
+
+        <button id="tabBtnCatalogNative" type="button" data-view="catalog_ent" onclick="switchView('catalog_ent')" class="sh-nav-item" title="คลังสินค้า & ราคา">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="package-search" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">คลังสินค้า &amp; ราคา</span>
+          </span>
+        </button>
+
+        <button id="tabBtnSettingsNative" type="button" data-view="settings_ent" onclick="switchView('settings_ent')" class="sh-nav-item hidden" title="ตั้งค่าระบบ 2-Column">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="sliders" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">ตั้งค่าระบบ (2-Col)</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Group 2: Enterprise Extensions (Add-on) -->
+      <div class="sidebar-group-title text-[10px] font-mono font-semibold uppercase tracking-wider opacity-60 px-2 mb-1.5">Enterprise Suite</div>
+      <nav class="space-y-1">
+        <button type="button" data-view="analytics_addon" onclick="switchView('analytics_addon')" class="sh-nav-item" title="Analytics เชิงลึก">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Analytics เชิงลึก</span>
+          </span>
+        </button>
+
+        <button type="button" data-view="users_addon" onclick="switchView('users_addon')" class="sh-nav-item" title="จัดการทีมแอดมิน RBAC">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">จัดการทีม (RBAC)</span>
+          </span>
+        </button>
+
+        <button type="button" data-view="broadcast_addon" onclick="switchView('broadcast_addon')" class="sh-nav-item" title="Broadcast & Auto Follow-up">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Broadcast ติดตาม</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Hidden Legacy Nav Compatibility Container for external /modules/*.js -->
+      <style>
+        #primarySidebarNav #tabBtnCatalog,
+        #primarySidebarNav #tabBtnOrders {
+          display: none !important;
+        }
+      </style>
+      <nav class="hidden">
+        <button id="legacyNavAnchor"></button>
+      </nav>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="border-t border-zinc-800/60 pt-3 mt-3 space-y-2">
+      <button id="rwOpenSettingsBtn" type="button" onclick="openAdvanced4001Settings()" class="hidden sh-btn-outline w-full px-2.5 py-2 text-xs items-center justify-center gap-2" title="เปิดศูนย์ตั้งค่าระบบครบวงจร">
+        <i data-lucide="settings" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+        <span class="sidebar-label truncate">ศูนย์ตั้งค่า &amp; ธีมสี</span>
+      </button>
+      <div class="flex items-center justify-between gap-2 px-1 text-[11px] opacity-75">
+        <span id="sidebarPortBadge" class="sidebar-profile-text font-mono truncate">Engine Live</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE AREA -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+
+    <!-- TOP HEADER BAR (Supports Both Sidebar & Minimal Topbar Layouts) -->
+    <header class="sh-header sticky top-0 z-30 px-3 sm:px-4 py-1 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Mobile/Collapse Buttons (Sidebar Mode) + Minimal Brand Cluster (Topbar Mode) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden sh-btn-outline p-1.5" title="เปิดเมนูนำทาง">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <button id="desktopSidebarCollapseBtn" type="button" onclick="toggleDesktopSidebar()" title="ย่อ/ขยายแถบเมนูด้านซ้าย" class="hidden lg:inline-flex sh-btn-outline p-1.5">
+          <i data-lucide="panel-left" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Style 3: Brand Name Capsule in Topbar (Next to Sidebar Collapse Button) -->
+        <div id="headerBrandCapsule" class="sh-subcard inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border border-zinc-800/80 min-w-0">
+          <span id="headerBrandName" class="font-bold text-xs truncate">ร้านค้าของคุณ</span>
+          <span id="headerBrandTagline" class="hidden"></span>
+        </div>
+
+        <!-- Minimal Brand Identity Cluster (Visible in Topbar Mode) -->
+        <div id="topbarBrandCluster" class="items-center gap-3 shrink-0">
+          <div class="bar-logo-frame relative w-[3.75rem] h-[3.75rem] flex items-center justify-center shrink-0 bg-transparent border-0">
+            <img src="/logo.png?v=5" alt="OmniFlow Logo" class="w-full h-full object-contain" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'font-bold text-sm text-cyan-400\'>OF</span>'" />
+          </div>
+          <div class="space-y-0.5 min-w-0">
+            <div class="text-lg font-extrabold tracking-wide leading-tight truncate">
+              Omni<span class="text-cyan-400 text-glow-cyan">Flow</span>
+              <span class="opacity-50 mx-1">•</span>
+              <span id="topbarBrandName" class="text-base font-semibold opacity-90">ร้านค้าของคุณ</span>
+            </div>
+            <p id="topbarBrandTagline" class="text-[11px] opacity-70 truncate leading-tight">
+              Omnichannel AI Sales &amp; Smart Operations
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stack: Row 1 (Controls & Telemetry) + Row 2 (Topbar Nav Tabs) -->
+      <div id="topbarRightStack" class="flex flex-col items-stretch lg:items-end gap-1 ml-auto">
+        <!-- Row 1: Layout Toolbar + BOT_STATUS + #canary + Multi-Shop -->
+        <div id="topbarTelemetryRow" class="flex flex-wrap items-center justify-end gap-2">
+          <!-- Direct Manipulation Layout Controls (Shown on Dashboard) -->
+          <div id="layoutToolbarGroup" class="flex flex-wrap items-center gap-1.5">
+            <button id="toggleEditLayoutBtn" type="button" onclick="toggleEditLayoutMode()"
+              class="sh-btn-outline px-2.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="move" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span id="toggleEditLayoutLabel">แก้ไขหน้าจอ</span>
+            </button>
+
+            <button type="button" onclick="resetDashboardLayout()" title="คืนค่าตำแหน่งและขนาดการ์ดเริ่มต้น"
+              class="sh-btn-outline px-2.5 py-1.5 text-xs inline-flex items-center gap-1 opacity-85 hover:opacity-100">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Reset</span>
+            </button>
+          </div>
+
+          <!-- Real BOT_STATUS Master Switch -->
+          <div class="flex items-center gap-2 sh-subcard px-2.5 py-1">
+            <div class="hidden sm:flex items-center gap-1.5">
+              <span class="text-[10px] font-mono uppercase tracking-wider opacity-75">BOT</span>
+              <span id="botStatusBadge" class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">ON</span>
+            </div>
+            <button id="botToggleBtn" type="button" role="switch" aria-checked="true" onclick="toggleBotStatus()"
+              class="relative inline-flex h-5 w-10 shrink-0 cursor-pointer rounded-full border border-emerald-400/50 bg-emerald-500/80 transition-colors duration-300 focus:outline-none">
+              <span id="botToggleKnob"
+                class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-300 translate-x-5 flex items-center justify-center">
+                <i data-lucide="power" class="w-2.5 h-2.5 text-slate-900"></i>
+              </span>
+            </button>
+          </div>
+
+          <!-- Real #canary Check -->
+          <button id="canaryBtn" type="button" onclick="runCanaryCheck(true)"
+            class="sh-btn-outline flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold">
+            <i data-lucide="activity" id="canaryIcon" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <code class="font-mono font-bold">#canary</code>
+          </button>
+
+          <!-- Latest Order Alert -->
+          <button id="dashLatestOrderAlert" type="button" onclick="switchView('orders_ent')"
+            class="hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-semibold transition max-w-[200px] truncate">
+            <i data-lucide="bell" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+            <span id="dashLatestOrderAlertText" class="truncate">มีออเดอร์ใหม่</span>
+          </button>
+
+          <!-- Header Quick Settings & Theme Modal Trigger (Parity with index.html) -->
+          <button id="headerOpenSettingsBtn" type="button" onclick="openAdvanced4001Settings()"
+            class="hidden sh-btn-outline items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold"
+            title="เปิดศูนย์ตั้งค่าระบบครบวงจร">
+            <i data-lucide="settings" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span class="hidden sm:inline">ตั้งค่าระบบ</span>
+          </button>
+        </div>
+
+        <!-- Row 2: TOPBAR NAVIGATION ROW (Visible when Navigation Layout = Topbar) -->
+        <nav id="topbarNavRow" aria-label="Topbar Navigation" class="sh-subcard p-1 rounded-xl flex-wrap items-center gap-1">
+          <!-- Core Operations (Monochrome Lucide Line Icons + Optional Classic Live Dot) -->
+          <button type="button" data-view="dashboard" onclick="switchView('dashboard')" class="sh-topbar-item active">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>ศูนย์บัญชาการ</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bar-classic-only" title="Live"></span>
+          </button>
+
+          <button type="button" data-view="inbox" onclick="switchView('inbox')" class="sh-topbar-item">
+            <i data-lucide="messages-square" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>ห้องแชทรวมศูนย์</span>
+            <span id="topbarUnreadBadge" class="hidden px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-rose-500 text-white">0</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bar-classic-only" title="Live"></span>
+          </button>
+
+          <button type="button" data-view="orders_ent" onclick="switchView('orders_ent')" class="sh-topbar-item">
+            <i data-lucide="clipboard-list" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>ออเดอร์ &amp; ลูกค้า</span>
+            <span id="topbarPendingOrdersBadge" class="hidden px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-amber-500 text-zinc-950">0</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bar-classic-only" title="Live"></span>
+          </button>
+
+          <button type="button" data-view="catalog_ent" onclick="switchView('catalog_ent')" class="sh-topbar-item">
+            <i data-lucide="package-search" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>คลังสินค้า &amp; ราคา</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bar-classic-only" title="Live"></span>
+          </button>
+
+          <button type="button" data-view="settings_ent" onclick="switchView('settings_suite_v2')" class="hidden sh-topbar-item">
+            <i data-lucide="sliders" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>ตั้งค่าระบบ</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bar-classic-only" title="Live"></span>
+          </button>
+
+          <!-- Enterprise Suite Compact Dropdown (Prevents Horizontal Overflow) -->
+          <div id="topbarSuiteDropdownWrap" class="relative">
+            <button id="topbarSuiteDropdownBtn" type="button" aria-expanded="false" onclick="toggleTopbarSuiteDropdown(event)" class="sh-topbar-item">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+              <span>Suite</span>
+              <span id="topbarSuiteActiveLabel" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400"></span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70 shrink-0"></i>
+            </button>
+
+            <div id="topbarSuiteDropdownMenu" class="hidden sh-topbar-dropdown absolute right-0 mt-1.5 w-64 p-1.5 z-50 space-y-1">
+              <div class="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider opacity-60">Enterprise Extensions</div>
+              <button type="button" data-view="analytics_addon" onclick="switchView('analytics_addon')" class="sh-nav-item">
+                <span class="flex items-center gap-2 min-w-0">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">Analytics เชิงลึก</span>
+                </span>
+              </button>
+              <button type="button" data-view="users_addon" onclick="switchView('users_addon')" class="sh-nav-item">
+                <span class="flex items-center gap-2 min-w-0">
+                  <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">จัดการทีม (RBAC)</span>
+                </span>
+              </button>
+              <button type="button" data-view="broadcast_addon" onclick="switchView('broadcast_addon')" class="sh-nav-item">
+                <span class="flex items-center gap-2 min-w-0">
+                  <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">Broadcast ติดตาม</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: COMMAND CENTER DASHBOARD (GRIDSTACK DIRECT MANIPULATION) -->
+    <!-- =================================================================== -->
+    <main id="viewDashboard" class="flex-1 flex flex-col p-4 sm:p-6 w-full max-w-none mx-auto gap-3">
+
+      <!-- First-Day 3-Step Launchpad Card (Hydrated by modules/v2/components/dashboard-launchpad-card.mjs) -->
+      <div id="v2DashboardLaunchpad"></div>
+
+      <!-- Edit Mode Instruction Banner -->
+      <div id="editLayoutHintBanner" class="hidden rounded-xl border border-cyan-400/50 bg-cyan-500/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono font-bold">EDIT MODE ON</span>
+          <span> คลิกค้างที่ <strong>หัวการ์ด</strong> เพื่อลากย้ายตำแหน่ง • ดึงที่ <strong>มุมขวาล่างของการ์ด</strong> เพื่อยืด-หดขนาดได้อิสระ • กด  ล็อค หรือ  ซ่อนการ์ดที่มุมขวาบนของการ์ดแต่ละใบ</span>
+        </div>
+        <button type="button" onclick="toggleEditLayoutMode()" class="sh-btn-primary px-3 py-1 text-xs"> เสร็จสิ้นการแก้ไข</button>
+      </div>
+
+      <!-- GRIDSTACK CANVAS (Hydrated by modules/dashboard-grid-layout.mjs; fades in after GridStack init) -->
+      <div id="dashboardGrid" class="grid-stack opacity-0 transition-opacity duration-150"></div>
+
+      <!-- Hidden Cards Restore Bar (Pinned to Bottom when short, flows below cards when full) -->
+      <div id="hiddenCardsRestoreBar" class="hidden mt-auto sh-subcard px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-semibold opacity-80 flex items-center gap-1">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5 text-amber-400"></i> การ์ดที่ถูกซ่อนไว้ (คลิกเพื่อแสดงกลับ):
+          </span>
+          <div id="hiddenCardsChips" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+        <button type="button" onclick="restoreAllHiddenCards()" class="text-[11px] font-semibold text-cyan-400 hover:underline">แสดงทั้งหมด</button>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: OMNICHANNEL LIVE CHAT INBOX (100% REAL PORT 4001 LOGIC) -->
+    <!-- =================================================================== -->
+    <section id="viewInbox" class="hidden flex-1 p-0 w-full max-w-none mx-auto">
+      <div id="inboxSplitContainer" class="sh-card rounded-none border-0 overflow-hidden flex flex-col lg:flex-row h-[calc(100vh-46px)] min-h-[560px]">
+
+        <!-- LEFT PANE: Customer Conversations List -->
+        <aside id="inboxLeftPane" style="width: 340px;" class="w-full lg:w-[340px] shrink-0 border-b lg:border-b-0 lg:border-r border-zinc-800/70 flex flex-col min-h-0">
+          <div class="p-3.5 border-b border-zinc-800/70 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <i data-lucide="inbox" class="w-4 h-4 text-cyan-400"></i>
+                <span>กล่องแชทรวมทุกช่องทาง</span>
+              </h2>
+              <div class="flex items-center gap-2">
+                <button id="inboxSoundToggleBtn" type="button" aria-pressed="true" title="เปิดเสียงแจ้งเตือนอยู่ (คลิกเพื่อปิด)"
+                  class="sh-btn-outline px-2 py-1 rounded-lg text-[11px] flex items-center gap-1">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5 shrink-0"></i>
+                </button>
+                <button id="openSimulatorBtn" type="button" onclick="openSimulatorModal()"
+                  class="hidden px-2 py-0.5 rounded-lg bg-purple-600/25 hover:bg-purple-600/40 text-purple-300 border border-purple-400/40 text-[11px] font-semibold transition flex items-center gap-1">
+                  <i data-lucide="flask-conical" class="w-3.5 h-3.5 shrink-0"></i><span>จำลองแชท</span>
+                </button>
+                <span class="text-[10px] font-mono opacity-60">Sync 3s</span>
+              </div>
+            </div>
+
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-cyan-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="chatSearchInput" type="text" oninput="renderChatRoster()"
+                placeholder="ค้นหาชื่อลูกค้า, ข้อความ หรือชื่อสินค้า..."
+                class="sh-input w-full pl-8 pr-7 py-2 text-xs" />
+              <button id="clearSearchBtn" type="button" onclick="clearInboxSearch()"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 opacity-60 hover:opacity-100 text-xs"><i data-lucide="x" class="w-3.5 h-3.5 shrink-0"></i></button>
+            </div>
+
+            <div id="quickFilterPillsRow" class="hidden flex items-center gap-1 overflow-x-auto pb-0.5 text-[10px] font-mono">
+              <span class="opacity-60 shrink-0">กรองด่วน:</span>
+              <div id="quickFilterPillsContainer" class="flex items-center gap-1"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+              <button onclick="setChatFilter('all')" id="filterAll"
+                class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition">ทั้งหมด</button>
+              <span id="dynamicChannelFilterPills" class="contents"></span>
+              <button onclick="setChatFilter('takeover')" id="filterTakeover"
+                class="px-2.5 py-1 rounded-lg bg-slate-900/90 text-slate-400 hover:text-amber-300 border border-slate-800 transition"><i data-lucide="user-check" class="w-3 h-3 mr-1"></i>แอดมิน</button>
+              <button onclick="setChatFilter('deposit_paid')" id="filterDeposit"
+                class="px-2.5 py-1 rounded-lg bg-slate-900/90 text-slate-400 hover:text-emerald-300 border border-slate-800 transition"><i data-lucide="check-circle-2" class="w-3 h-3 mr-1 text-emerald-400"></i>มัดจำแล้ว</button>
+            </div>
+          </div>
+
+          <div id="chatRoster" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
+        </aside>
+
+        <!-- RESIZER 1 -->
+        <div id="inboxResizerLeft" title="ลากเพื่อปรับความกว้าง" class="hidden lg:block w-1.5 shrink-0 cursor-col-resize bg-cyan-500/15 hover:bg-cyan-400/60 transition-colors"></div>
+
+        <!-- CENTER PANE: Active Chat Window -->
+        <div id="inboxCenterPane" class="flex-1 min-w-0 lg:min-w-[340px] flex flex-col min-h-0">
+          <div id="chatEmptyState" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center mb-4">
+              <i data-lucide="messages-square" class="w-8 h-8 text-cyan-400"></i>
+            </div>
+            <h3 class="text-base font-bold">เลือกลูกค้าจากรายการด้านซ้ายเพื่อเริ่มสนทนา</h3>
+            <p class="text-xs opacity-70 mt-1.5 max-w-md">
+              ใช้งานระบบ Omnichannel ครบชุด: ตีราคาด่วน, คลังรูปสินค้าส่งตรงเข้าแชท, AI Vision สแกนรูปภาพ และป้ายสถานะ Kanban 4 ขั้นตอน
+            </p>
+          </div>
+
+          <div id="chatActivePane" class="hidden flex-1 flex flex-col min-h-0">
+            <!-- Thread Header -->
+            <div class="px-4 py-3 border-b border-zinc-800/70 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div id="activeAvatar" class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-bold text-emerald-300">L</div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span id="activeCustomerName" class="text-sm font-bold">ชื่อลูกค้า</span>
+                    <span id="activePlatformBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded border">LINE</span>
+                  </div>
+                  <div id="activeUserKey" class="text-[11px] font-mono opacity-65">line:...</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="kanbanStatusSelect" onchange="handleKanbanStatusChange(this.value)"
+                  title="เปลี่ยนป้ายสีสถานะลูกค้า (Customer Kanban Tagging)"
+                  class="sh-input text-xs font-semibold px-3 py-1.5 cursor-pointer">
+                  <option value="lead"> สนใจถามราคา (Lead)</option>
+                  <option value="quoted"> รอตัดสินใจ (Quoted)</option>
+                  <option value="deposit_paid"> โอนมัดจำแล้ว (Deposit Paid)</option>
+                  <option value="completed"> ปิดจ็อบ/ส่งของแล้ว (Completed)</option>
+                </select>
+
+                <span id="activeModeBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/35">
+                   AI บอทกำลังดูแล
+                </span>
+                <button id="activeTakeoverToggleBtn" type="button" onclick="toggleActiveTakeover()"
+                  class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition flex items-center gap-1.5">
+                  <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                  <span>แอดมินรับช่วงต่อ (พักบอท 30น.)</span>
+                </button>
+                <button id="toggleCustomerInfoBtn" type="button" title="ซ่อน/แสดงกล่องข้อมูลลูกค้า"
+                  class="hidden lg:flex sh-btn-outline text-xs font-semibold px-2.5 py-1.5 items-center gap-1">
+                  <i data-lucide="user" class="w-3.5 h-3.5 shrink-0"></i><span>ข้อมูลลูกค้า</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Messages Feed -->
+            <div id="chatMessageFeed" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+            <!-- Quick Replies & Smart Ops Composer (Unified Single-Row Strip — Mounted by inbox-unified-toolbar.mjs) -->
+            <div class="relative px-3 py-2 border-t border-zinc-800/70 space-y-1.5">
+              <div id="inboxUnifiedPillRow" class="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 whitespace-nowrap"></div>
+
+              <!-- Visual Inspector Result Card -->
+              <div id="inspectResultCard" class="hidden sh-subcard p-3 space-y-2.5 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="inspectEngineBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/35">AI Visual Search</span>
+                    <span id="inspectStockBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/35">พบในคลังสินค้า</span>
+                  </div>
+                  <button type="button" onclick="closeInspectCard()" class="opacity-65 hover:opacity-100 text-[11px] font-mono"> ปิด</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  <div>
+                    <div class="text-[10px] font-mono opacity-70">ชื่อสินค้า / รายการที่ AI ระบุได้:</div>
+                    <input id="inspectStoneNameInput" type="text"
+                      class="mt-0.5 sh-input w-full px-2.5 py-1 text-xs font-bold"
+                      placeholder="ระบุชื่อสินค้าหรือรายการที่ต้องการตรวจสอบ" />
+                    <div id="inspectCandidatesRow" class="mt-1.5 flex flex-wrap gap-1 items-center">
+                      <span class="text-[9px] font-mono opacity-60">ตัวเลือกใกล้เคียง:</span>
+                      <div id="inspectCandidateChips" class="flex flex-wrap gap-1"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-mono opacity-70">สถานะคลัง &amp; ราคาในระบบ:</div>
+                    <div id="inspectPriceRangeText" class="mt-1 font-mono text-xs text-emerald-400 font-semibold">-</div>
+                    <div id="inspectAltStockText" class="hidden text-[11px] font-mono text-cyan-400 mt-0.5">-</div>
+                    <div id="inspectVisionDescText" class="text-[10px] opacity-70 truncate mt-0.5">-</div>
+                  </div>
+                </div>
+
+                <div class="sh-card p-2 text-[11px]">
+                  <span class="text-[10px] font-mono text-cyan-400 block mb-0.5">ข้อความตอบกลับแนะนำ:</span>
+                  <p id="inspectDraftText" class="leading-relaxed">-</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-2 pt-0.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <a id="inspectBrowserSearchBtn" href="https://images.google.com/" target="_blank" rel="noopener noreferrer"
+                      class="hidden text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 inline-flex items-center gap-1.5 transition">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                      <span>ค้นหาภาพในเบราว์เซอร์ (Google)</span>
+                    </a>
+                    <button type="button" onclick="insertInspectedDraft()"
+                      class="sh-btn-primary text-[11px] px-3 py-1.5 flex items-center gap-1.5">
+                      <i data-lucide="arrow-down-to-line" class="w-3.5 h-3.5"></i>
+                      <span>ใส่ในช่องพิมพ์</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="adminReplyQuoteBanner" class="hidden mb-2 px-3 py-1.5 rounded-xl bg-cyan-950/70 border border-cyan-500/40 flex items-center justify-between gap-2 text-xs text-cyan-200">
+                <div class="truncate">
+                  <span class="font-bold text-cyan-300">↩ กำลังตอบกลับ:</span>
+                  <span id="adminReplyQuoteText" class="ml-1"></span>
+                </div>
+                <button type="button" onclick="clearAdminReplyQuote()" class="px-1.5 py-0.5 rounded bg-slate-800/80 text-white text-[11px] shrink-0"> ยกเลิก</button>
+              </div>
+
+              <form onsubmit="handleAdminSend(event)" class="flex items-end gap-2.5 pt-0.5">
+                <button id="inboxPlusAttachBtn" type="button" data-attach-media-btn title="แนบรูปภาพ / เอกสาร PDF / ไฟล์เสียง" aria-label="แนบรูปภาพ / เอกสาร PDF / ไฟล์เสียง"
+                  class="w-11 h-11 shrink-0 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-cyan-950/60 hover:border-cyan-400/60 text-slate-200 hover:text-cyan-300 flex items-center justify-center transition">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+                <textarea id="chatReplyInput" rows="2" onkeydown="handleComposerKeydown(event)"
+                  placeholder="พิมพ์ข้อความตอบลูกค้าที่นี่... (กด Enter เพื่อส่ง, Shift+Enter ขึ้นบรรทัดใหม่ — ส่งแล้วระบบพักบอท 30 นาทีอัตโนมัติ)"
+                  class="sh-input flex-1 px-3.5 py-2.5 text-sm resize-none"></textarea>
+                <button id="chatSendBtn" type="submit"
+                  class="sh-btn-primary px-5 py-3 text-sm flex items-center gap-2 shrink-0">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>ส่งข้อความ</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESIZER 2 -->
+        <div id="inboxResizerRight" title="ลากเพื่อปรับความกว้าง" class="hidden lg:block w-1.5 shrink-0 cursor-col-resize bg-cyan-500/15 hover:bg-cyan-400/60 transition-colors"></div>
+
+        <!-- RIGHT PANE: Customer CRM Info -->
+        <aside id="inboxCustomerInfoPane" style="width: 290px;" class="hidden lg:flex w-full lg:w-[290px] shrink-0 flex-col border-t lg:border-t-0 lg:border-l border-zinc-800/70 min-h-0 overflow-y-auto p-4">
+          <div class="flex items-center justify-between pb-3 border-b border-zinc-800/70">
+            <h3 class="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i><span>ข้อมูลลูกค้า</span></h3>
+            <span class="text-[10px] font-mono opacity-65">CRM Profile</span>
+          </div>
+
+          <div id="customerInfoEmpty" class="flex-1 flex flex-col items-center justify-center text-center py-10 opacity-70 text-xs">
+            <div class="w-12 h-12 rounded-full sh-subcard flex items-center justify-center mb-2.5 text-cyan-300"><i data-lucide="user" class="w-5 h-5 shrink-0"></i></div>
+            <p>เลือกลูกค้าเพื่อดูโปรไฟล์<br/>และบันทึกภายใน</p>
+          </div>
+
+          <div id="customerInfoBody" class="hidden space-y-4 pt-4">
+            <div class="flex flex-col items-center text-center p-3.5 sh-subcard">
+              <div id="infoCustomerAvatar" class="w-16 h-16 rounded-full bg-cyan-500/20 border-2 border-cyan-400/50 flex items-center justify-center text-xl font-bold overflow-hidden mb-2.5">?</div>
+              <div id="infoCustomerName" class="text-sm font-bold break-words">ชื่อลูกค้า</div>
+              <div id="infoCustomerChannel" class="text-[11px] font-mono opacity-75 mt-0.5 break-all">LINE</div>
+              <div class="mt-2.5 flex flex-wrap justify-center gap-1.5">
+                <span id="infoCustomerStatus" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/35"> Lead</span>
+                <span id="infoCustomerMsgCount" class="text-[10px] font-mono px-2 py-0.5 rounded-full sh-card">0 ข้อความ</span>
+              </div>
+            </div>
+
+            <div class="p-3 sh-subcard space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-semibold opacity-80">โหมดการดูแล:</span>
+                <span id="infoCustomerMode" class="text-purple-400 font-mono text-[10px]"> AI บอทกำลังดูแล</span>
+              </div>
+              <div class="pt-2 border-t border-zinc-800/50">
+                <div class="text-[10px] font-mono text-cyan-400 mb-1">ข้อความล่าสุด:</div>
+                <p id="infoCustomerLastMsg" class="text-xs opacity-90 leading-relaxed break-words">-</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openQuotationModal()" class="sh-btn-outline px-2.5 py-2 text-[11px] font-semibold flex items-center justify-center gap-1.5"><i data-lucide="calculator" class="w-3.5 h-3.5 shrink-0"></i><span>ตีราคาด่วน</span></button>
+              <button type="button" onclick="openStoneGalleryModal()" class="sh-btn-outline px-2.5 py-2 text-[11px] font-semibold flex items-center justify-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5 shrink-0"></i><span>คลังสินค้า</span></button>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="customerInternalNoteInput" class="text-[11px] font-bold flex items-center gap-1.5"><i data-lucide="file-edit" class="w-3.5 h-3.5 shrink-0"></i><span>บันทึกภายใน</span></label>
+                <span id="customerNoteSavedBadge" class="hidden text-[10px] text-emerald-400 font-mono"> บันทึกแล้ว</span>
+              </div>
+              <textarea id="customerInternalNoteInput" rows="4" oninput="saveInternalCrmNote()" placeholder="จดรายละเอียดเพิ่มเติม เช่น สเปกหน้างาน นัดส่งของ..."
+                class="sh-input w-full p-2.5 text-xs resize-y"></textarea>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: LIVE ORDERS & CRM MANAGER (100% REAL PORT 4001 API) -->
+    <!-- =================================================================== -->
+    <section id="viewOrdersEnterprise" class="hidden flex-1 p-4 sm:p-6 w-full max-w-none mx-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+            <i data-lucide="clipboard-list" class="w-4 h-4 text-cyan-400 mr-1.5"></i><span>ทะเบียนออเดอร์ &amp; ลูกค้า (Live CRM)</span>
+            <span class="badge-live">Live DB</span>
+          </h2>
+          <p class="text-xs opacity-70 mt-1">เชื่อมต่อฐานข้อมูลจริง `/api/local-db/orders` — เปลี่ยนสถานะออเดอร์, แก้จำนวน/ยอดประเมินสด, ลบรายการ, เปิดห้องแชทลูกค้า หรือ Export CSV ได้ทันที</p>
+          <p class="text-xs font-semibold text-rose-400 mt-1"> AI มีสิทธิ์ผิดพลาด แอดมินควรตรวจทานแชททุกออเดอร์</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="fetchLiveOrders(true)" class="sh-btn-outline px-3 py-2 text-xs inline-flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> รีเฟรชข้อมูล
+          </button>
+          <a href="/api/local-db/orders-export.csv" download="omniflow-orders-crm.csv" class="sh-btn-outline px-3 py-2 text-xs inline-flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i> Export Excel (.csv)
+          </a>
+          <button type="button" onclick="openEntNewOrderModal()" class="sh-btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-3.5 h-3.5 mr-1"></i><span>บันทึกออเดอร์ใหม่</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="relative flex-1 min-w-[240px] max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5 opacity-60 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="entOrdersSearch" type="text" oninput="renderLiveOrdersTable()" placeholder="ค้นหาชื่อลูกค้า, เบอร์โทร, สินค้า, ที่อยู่..." class="sh-input w-full pl-8 pr-3 py-2 text-xs" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2 relative">
+          <button
+            id="entOrdersStatusHelpBtn"
+            type="button"
+            title="คำอธิบายสถานะปิดการขาย & ระบบหยุดบอท"
+            aria-label="คำอธิบายสถานะปิดการขายและระบบหยุดบอท"
+            aria-expanded="false"
+            aria-controls="entOrdersStatusHelpPopover"
+            class="omni-help-btn"
+          ><svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+          <div
+            id="entOrdersStatusHelpPopover"
+            role="dialog"
+            aria-label="คำอธิบายสถานะออเดอร์"
+            class="hidden omni-help-popover absolute right-0 top-full mt-2 z-50 w-80 sm:w-96 p-4 rounded-xl text-xs leading-relaxed"
+          >
+            <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b" style="border-color: var(--border-main, #27272a);">
+              <span class="omni-help-title text-[13px]">สถานะปิดการขาย & ระบบหยุดบอท</span>
+              <button
+                id="entOrdersStatusHelpClose"
+                type="button"
+                aria-label="ปิดคำอธิบาย"
+                class="omni-help-close w-6 h-6 rounded-md inline-flex items-center justify-center transition"
+              >&times;</button>
+            </div>
+            <p class="mb-2 omni-help-muted">
+              การเปลี่ยนสถานะออเดอร์จะคุมการทำงานของบอทให้อัตโนมัติ:
+            </p>
+            <ul class="space-y-1.5 list-disc pl-4">
+              <li><span class="font-semibold">มัดจำแล้ว</span> / <span class="font-semibold">ส่งของแล้ว</span> ➔ <strong>หยุดบอทถาวรทันที:</strong> บอทจะหยุดตอบลูกค้ารายนั้นเพื่อให้แอดมินคุยงาน/นัดส่งต่อโดยไม่แย่งตอบหรือถามราคาซ้ำ</li>
+              <li><span class="font-semibold">ปิดงานแล้ว</span> ➔ <strong>ปลุกบอทกลับมาทำงานปกติอัตโนมัติ:</strong> เผื่อวันหลังลูกค้าคนเดิมทักกลับมาสั่งงานใหม่ บอทจะพร้อมรับงานทันที</li>
+              <li><strong>สั่งปลุกบอทเองได้ตลอด:</strong> กดปุ่ม <span class="font-semibold">"ส่ง #bot ให้บอทดูแลต่อ"</span> บนหัวห้องแชท หรือพิมพ์ <span class="font-semibold">#บอท</span></li>
+            </ul>
+            <div class="mt-2.5 pt-2 border-t text-[11px] omni-help-muted" style="border-color: var(--border-main, #27272a);">
+              * สถานะ รอดำเนินการ / รอทวนยอด / ยกเลิก จะไม่สั่งหยุดบอทถาวร (แอดมินพิมพ์ตอบเองจะพักบอท 30 นาทีอัตโนมัติ)
+            </div>
+          </div>
+          <select id="entOrdersStatusFilter" onchange="renderLiveOrdersTable()" class="sh-input px-3 py-2 text-xs">
+            <option value="ALL" class="bg-zinc-950 text-slate-200">สถานะทั้งหมด</option>
+            <option value="pending" class="bg-zinc-950 text-amber-300">รอดำเนินการ (Pending)</option>
+            <option value="pending_unconfirmed" class="bg-zinc-950 text-orange-300">รอทวนยอด (Unconfirmed)</option>
+            <option value="deposit_paid" class="bg-zinc-950 text-cyan-300">มัดจำแล้ว (Deposit Paid)</option>
+            <option value="shipped" class="bg-zinc-950 text-indigo-300">ส่งของแล้ว (Shipped)</option>
+            <option value="completed" class="bg-zinc-950 text-emerald-300">ปิดงานแล้ว (Completed)</option>
+            <option value="cancelled" class="bg-zinc-950 text-rose-300">ยกเลิก (Cancelled)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sh-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sh-subcard border-b border-zinc-800/70 uppercase text-[11px] opacity-80">
+              <tr>
+                <th class="p-3.5">วัน-เวลา</th>
+                <th class="p-3.5">ลูกค้า / ช่องทาง</th>
+                <th class="p-3.5">รายการสินค้า &amp; สเปก</th>
+                <th class="p-3.5">ยอดประเมิน</th>
+                <th class="p-3.5">เบอร์โทร / ที่อยู่</th>
+                <th class="p-3.5">สถานะออเดอร์ (อัปเดตสด)</th>
+                <th class="p-3.5 text-right">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="entOrdersTableBody" class="divide-y divide-zinc-800/50"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 border-t border-zinc-800/60 flex items-center justify-between text-xs opacity-75">
+          <span id="entOrdersCountText">แสดง 0 รายการ</span>
+          <span class="font-mono text-[11px]">Source: orders-db.json</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: LIVE CATALOG & PRICE MANAGER (100% REAL PORT 4001 API) -->
+    <!-- =================================================================== -->
+    <section id="viewCatalogEnterprise" class="hidden flex-1 p-4 sm:p-6 w-full max-w-none mx-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+            <i data-lucide="gem" class="w-4 h-4 text-cyan-400 mr-1.5"></i><span>คลังสินค้า &amp; ราคา (Live Catalog DB)</span>
+            <span class="badge-live">Live DB</span>
+          </h2>
+          <p class="text-xs opacity-70 mt-1">เชื่อมต่อฐานข้อมูลจริง `/api/local-db/catalog` ที่ AI Sales Brain และเครื่องคิดเลขตีราคาใช้งานร่วมกัน</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="ensureCatalogLoaded(true).then(renderLiveCatalogTable)" class="sh-btn-outline px-3 py-2 text-xs inline-flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> ซิงก์คลังสินค้า
+          </button>
+          <button type="button" onclick="openNativeModuleViewIfAvailable('catalog')" class="sh-btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+            <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i> เพิ่ม/อัปโหลดรูปสินค้า (Full Editor)
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="relative flex-1 min-w-[240px] max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5 opacity-60 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="entCatalogSearch" type="text" oninput="renderLiveCatalogTable()" placeholder="ค้นหาชื่อสินค้า, หมวดหมู่, ขนาด หรือคำค้น..." class="sh-input w-full pl-8 pr-3 py-2 text-xs" />
+        </div>
+        <span id="entCatalogSummaryBadge" class="text-xs font-mono sh-subcard px-3 py-1.5">0 รายการ</span>
+      </div>
+
+      <div class="sh-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sh-subcard border-b border-zinc-800/70 uppercase text-[11px] opacity-80">
+              <tr>
+                <th class="p-3.5 w-16">รูป</th>
+                <th class="p-3.5">ชื่อสินค้า / บริการ</th>
+                <th class="p-3.5">หมวดหมู่</th>
+                <th class="p-3.5" data-price-header="normal">ราคาปกติ</th>
+                <th class="p-3.5" data-price-header="special">ราคาพิเศษ</th>
+                <th class="p-3.5">หน่วย</th>
+                <th class="p-3.5">รายละเอียด / ขนาด</th>
+                <th class="p-3.5 text-right w-28">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="entCatalogTableBody" class="divide-y divide-zinc-800/50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: 2-COLUMN ENTERPRISE SETTINGS (100% REAL PORT 4001 API) -->
+    <!-- =================================================================== -->
+    <section id="viewSettingsEnterprise" class="hidden flex-1 p-4 sm:p-6 w-full max-w-none mx-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/70 pb-4">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+            <i data-lucide="settings" class="w-4 h-4 text-cyan-400 mr-1.5"></i><span>ตั้งค่าระบบองค์กร (2-Column Settings)</span>
+            <span class="badge-live">Live Config</span>
+          </h2>
+          <p class="text-xs opacity-70 mt-1">อ่านและบันทึกค่าลง `/api/settings/channels` และ `/api/settings/brain` ของระบบโดยตรง</p>
+        </div>
+        <button type="button" onclick="openAdvanced4001Settings()" class="sh-btn-outline px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-2">
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-cyan-400"></i>
+          <span>เปิดหน้าต่างตั้งค่าขั้นสูง (Custom Tools Studio &amp; OTA Backup)</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-6">
+        <!-- Left Sub-Navigation -->
+        <aside class="w-full md:w-64 shrink-0 space-y-1">
+          <button type="button" data-ent-stab="profile" onclick="switchEntSettingsTab('profile')" class="sh-nav-item active">
+            <span class="flex items-center gap-2"><i data-lucide="store" class="w-4 h-4"></i> ข้อมูลธุรกิจ &amp; ช่องทางแชท</span>
+          </button>
+          <button type="button" data-ent-stab="ai" onclick="switchEntSettingsTab('ai')" class="sh-nav-item">
+            <span class="flex items-center gap-2"><i data-lucide="brain-circuit" class="w-4 h-4"></i> สมอง AI &amp; System Prompt</span>
+          </button>
+          <button type="button" data-ent-stab="skins" onclick="switchEntSettingsTab('skins')" class="sh-nav-item">
+            <span class="flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4"></i> ธีมสี &amp; การจัดวางหน้าจอ</span>
+          </button>
+          <button type="button" data-ent-stab="audit" onclick="switchEntSettingsTab('audit')" class="sh-nav-item">
+            <span class="flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4"></i> Audit Log &amp; API Keys</span>
+            <span class="badge-addon">Add-on / เร็วๆ นี้</span>
+          </button>
+        </aside>
+
+        <!-- Right Settings Form Area -->
+        <div class="flex-1 sh-card p-6">
+          <!-- Tab A: Business Profile & Channels -->
+          <div id="entSetPane-profile" class="space-y-5">
+            <div class="border-b border-zinc-800/60 pb-3">
+              <h3 class="text-base font-bold">ข้อมูลธุรกิจ &amp; สวิตช์ช่องทาง Omnichannel</h3>
+              <p class="text-xs opacity-70 mt-0.5">เมื่อกดบันทึก ระบบจะอัปเดตลง `gateway-config.json` ของเครื่องเซิร์ฟเวอร์ทันที</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label class="block font-semibold mb-1.5">ชื่อแบรนด์ / ร้านค้า</label>
+                <input id="entCfgBizName" type="text" class="sh-input w-full px-3 py-2" placeholder="เช่น ชื่อร้านค้าของคุณ" />
+              </div>
+              <div>
+                <label class="block font-semibold mb-1.5">สโลแกน / คำโปรยใต้ชื่อร้าน</label>
+                <input id="entCfgBizTagline" type="text" class="sh-input w-full px-3 py-2" placeholder="เปลี่ยนแชทเพจให้เป็นพนักงานขาย AI อัจฉริยะ 24 ชม." />
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <div class="text-xs font-bold">เปิด/ปิดช่องทางรับแชท (Channel Enablement)</div>
+              <div id="entDynamicChannelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+              <p class="text-[11px] opacity-65">หมายเหตุ: สำหรับการแก้ไข Channel Access Token / Secret แบบละเอียด กดปุ่ม "เปิดหน้าต่างตั้งค่าขั้นสูง" ด้านขวาบนเพื่อรักษาความปลอดภัยของ Masked Keys</p>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-800/60 flex items-center justify-between gap-3">
+              <span id="entProfileSaveStatus" class="text-xs font-mono text-emerald-400"></span>
+              <button type="button" onclick="saveEntProfileAndChannels()" class="sh-btn-primary px-4 py-2 text-xs"><i data-lucide="save" class="w-3.5 h-3.5 mr-1.5"></i>บันทึกข้อมูลธุรกิจ &amp; ช่องทาง</button>
+            </div>
+          </div>
+
+          <!-- Tab B: AI Brain & System Prompt -->
+          <div id="entSetPane-ai" class="hidden space-y-5">
+            <div class="border-b border-zinc-800/60 pb-3 flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold">สมอง AI (Providers) &amp; คำสั่งบทบาทพนักงานขาย</h3>
+                <p class="text-xs opacity-70 mt-0.5">เชื่อมต่อกับ `/api/settings/flowise` โดยตรง</p>
+              </div>
+              <button type="button" onclick="openAdvanced4001Settings()" class="sh-btn-outline px-3 py-1.5 text-xs">จัดการ API Keys / เพิ่มโมเดล</button>
+            </div>
+
+            <div id="entAiProvidersList" class="space-y-2 text-xs"></div>
+
+            <div class="space-y-1.5 text-xs">
+              <label class="block font-semibold">System Prompt (บทบาทและกฎการตอบของ AI):</label>
+              <textarea id="entCfgSystemPrompt" rows="8" class="sh-input w-full p-3 font-mono text-xs leading-relaxed" placeholder="กำลังโหลด System Prompt จากระบบจริง..."></textarea>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-800/60 flex items-center justify-between gap-3">
+              <span id="entAiSaveStatus" class="text-xs font-mono text-emerald-400"></span>
+              <button type="button" onclick="saveEntBrainPrompt()" class="sh-btn-primary px-4 py-2 text-xs"><i data-lucide="save" class="w-3.5 h-3.5 mr-1.5"></i>บันทึก System Prompt ลงระบบจริง</button>
+            </div>
+          </div>
+
+          <!-- Tab C: Unified Theme Studio & Navigation Layout -->
+          <div id="entSetPane-skins" class="hidden space-y-5">
+            <div class="border-b border-zinc-800/60 pb-3">
+              <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-cyan-400 shrink-0"></i><span>ศูนย์จัดการธีมสี &amp; การจัดวางเมนู (Theme &amp; Navigation Layout)</span></h3>
+              <p class="text-xs opacity-70 mt-0.5">เลือกตำแหน่งแถบเมนูหลัก (Sidebar / Topbar) และปรับแต่งสกิน 8 Presets พร้อมบันทึกอัตโนมัติ</p>
+            </div>
+
+            <!-- Navigation Layout Switcher (Sidebar vs Topbar) -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="layout-template" class="w-4 h-4 text-cyan-400"></i>
+                  <span>รูปแบบแถบเมนูหลัก (Navigation Layout)</span>
+                </label>
+                <span id="navLayoutSavedHint" class="text-[11px] font-mono text-emerald-400"></span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <button type="button" data-nav-layout-choice="sidebar" onclick="setNavigationLayout('sidebar')"
+                  class="nav-layout-choice-card sh-subcard p-4 text-left space-y-1.5 transition hover:border-cyan-400/60 cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm flex items-center gap-2">
+                      <i data-lucide="panel-left" class="w-4 h-4 text-cyan-400"></i>
+                      <span>แถบด้านข้าง (Sidebar)</span>
+                    </span>
+                    <span class="badge-live">ค่าเริ่มต้น</span>
+                  </div>
+                  <p class="opacity-75 leading-relaxed">แสดงเมนูแยกหมวดหมู่ด้านซ้ายมือ ย่อ/ขยายได้ เหมาะกับจอไวด์สกรีนและการสลับงานเร็ว</p>
+                </button>
+
+                <button type="button" data-nav-layout-choice="topbar" onclick="setNavigationLayout('topbar')"
+                  class="nav-layout-choice-card sh-subcard p-4 text-left space-y-1.5 transition hover:border-cyan-400/60 cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm flex items-center gap-2">
+                      <i data-lucide="panel-top" class="w-4 h-4 text-purple-400"></i>
+                      <span>แถวบน (Topbar)</span>
+                    </span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full sh-card">Full Width</span>
+                  </div>
+                  <p class="opacity-75 leading-relaxed">เรียงเมนูไว้ด้านบนพร้อม Dropdown รวมฟีเจอร์ Enterprise Suite คืนพื้นที่แนวกว้างเต็มจอ 100%</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bar Skin Style Switcher (Topbar only: Minimal vs Enterprise Classic) -->
+            <div data-bar-skin-section="1" class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+                  <span>ดีไซน์สกินของแถบเมนู (Bar Skin Style)</span>
+                </label>
+                <span id="barStyleSavedHint" class="text-[11px] font-mono text-emerald-400"></span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <button type="button" data-bar-style-choice="minimal" onclick="setBarStyle('minimal')"
+                  class="bar-style-choice-card sh-subcard p-4 text-left space-y-1.5 transition hover:border-cyan-400/60 cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm flex items-center gap-2">
+                      <i data-lucide="circle-dot" class="w-4 h-4 text-cyan-400"></i>
+                      <span>Minimal</span>
+                    </span>
+                    <span class="badge-live">มินิมอล</span>
+                  </div>
+                  <p class="opacity-75 leading-relaxed">แถบเมนูด้านบน 2 แถวชิดขวา (ปุ่มคุมอยู่บน • แท็บเมนูอยู่ล่างกันกดพลาด)</p>
+                </button>
+
+                <button type="button" data-bar-style-choice="classic" onclick="setBarStyle('classic')"
+                  class="bar-style-choice-card sh-subcard p-4 text-left space-y-1.5 transition hover:border-cyan-400/60 cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm flex items-center gap-2">
+                      <i data-lucide="layout-panel-top" class="w-4 h-4 text-amber-400"></i>
+                      <span>Enterprise Classic</span>
+                    </span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full sh-card">เรียบหรู</span>
+                  </div>
+                  <p class="opacity-75 leading-relaxed">แถบเมนู 1 แถวเดียวต่อท้ายโลโก้ ประหยัดพื้นที่หน้าจอสูงสุด</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Opacity / Glass Transparency Control -->
+            <div class="sh-subcard p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i>
+                    <span>ความหนาสี / ความโปร่งใสของกล่องและแถบเมนู (Card Opacity)</span>
+                  </div>
+                  <p class="text-[11px] opacity-75">ปรับระดับความโปร่งใสของกล่องการ์ด, Sidebar และ Topbar (20% ใสสุด — 100% ทึบ)</p>
+                </div>
+                <span id="entCardOpacityVal" class="text-xs font-mono font-bold text-cyan-400 px-2.5 py-1 rounded-lg border border-cyan-500/30 bg-cyan-500/10">65%</span>
+              </div>
+              <input id="entCardOpacitySlider" type="range" min="20" max="100" step="1" value="65"
+                oninput="window.setOmniCardOpacity && window.setOmniCardOpacity(this.value, true)"
+                class="w-full accent-cyan-400 cursor-pointer" />
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px]">
+                <span class="opacity-60 font-mono">ทางลัดความหนา:</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="window.setOmniCardOpacity && window.setOmniCardOpacity(40, true)" class="sh-btn-outline px-2.5 py-1 text-[11px] font-mono">ใส 40%</button>
+                  <button type="button" onclick="window.setOmniCardOpacity && window.setOmniCardOpacity(65, true)" class="sh-btn-outline px-2.5 py-1 text-[11px] font-mono">กระจก 65%</button>
+                  <button type="button" onclick="window.setOmniCardOpacity && window.setOmniCardOpacity(85, true)" class="sh-btn-outline px-2.5 py-1 text-[11px] font-mono">กึ่งทึบ 85%</button>
+                  <button type="button" onclick="window.setOmniCardOpacity && window.setOmniCardOpacity(100, true)" class="sh-btn-outline px-2.5 py-1 text-[11px] font-mono">ทึบ 100%</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sh-subcard p-5 flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1 text-xs">
+                <div class="font-bold text-sm">เปิดสตูดิโอปรับแต่งธีมสีและพื้นหลัง (8 Built-in Skins + Custom Logo Palette)</div>
+                <p class="opacity-75">รองรับทั้งโหมดสว่างนวลตา (Clean Light), กรมท่าสว่าง, ดำพรีเมียมทอง และโหมดนีออนไซเบอร์ พร้อมซิงก์สีตารางและตัวอักษรอัตโนมัติ</p>
+              </div>
+              <button type="button" onclick="openThemeStudioInModal()" class="sh-btn-primary px-4 py-2.5 text-xs inline-flex items-center gap-2 shrink-0">
+                <i data-lucide="palette" class="w-4 h-4"></i>
+                <span>เปิดหน้าต่างเลือกธีมสี &amp; พื้นหลัง</span>
+              </button>
+            </div>
+            <div class="pt-3 border-t border-zinc-800/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span>ต้องการรีเซ็ตขนาดและตำแหน่งการ์ดบนหน้า Dashboard กลับเป็นค่าเริ่มต้น?</span>
+              <button type="button" onclick="resetDashboardLayout()" class="sh-btn-outline px-3.5 py-2">↺ Reset Dashboard Layout</button>
+            </div>
+          </div>
+
+          <!-- Tab D: Audit Log Add-on -->
+          <div id="entSetPane-audit" class="hidden space-y-4">
+            <div class="flex items-center justify-between border-b border-zinc-800/60 pb-3">
+              <h3 class="text-base font-bold">Audit Log &amp; External ERP API Keys</h3>
+              <span class="badge-addon">Add-on / เร็วๆ นี้</span>
+            </div>
+            <p class="text-xs opacity-75 leading-relaxed">
+              ส่วนขยายสำหรับบันทึกประวัติการแก้ไขราคาสินค้า การลบแชท และการออก Bearer API Key เชื่อมต่อระบบบัญชี/ERP ภายนอก (เช่น FlowAccount, PEAK, SAP)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 6: ENTERPRISE ADD-ON PREVIEWS ([Add-on / เร็วๆ นี้]) -->
+    <!-- =================================================================== -->
+    <section id="viewAddonPreview" class="hidden flex-1 p-4 sm:p-6 w-full max-w-none mx-auto space-y-5">
+      <div class="sh-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/60 pb-4">
+          <div class="space-y-1">
+            <span class="badge-addon">Add-on / เร็วๆ นี้</span>
+            <h2 id="addonTitle" class="text-2xl font-bold pt-1">Enterprise Add-on Module</h2>
+            <p id="addonSubtitle" class="text-xs opacity-75">โมดูลส่วนขยายระดับองค์กรที่เตรียมพร้อมต่อยอดบนฐานข้อมูล OmniFlow Standalone</p>
+          </div>
+          <button type="button" onclick="switchView('dashboard')" class="sh-btn-outline px-3.5 py-2 text-xs">← กลับศูนย์บัญชาการ</button>
+        </div>
+        <div id="addonBodyContent" class="space-y-6 text-xs"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ADMIN SAFE QUOTATION & JOB SHEET GENERATOR (PURE JS MATH) -->
+  <!-- ===================================================================== -->
+  <div id="quotationModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="sh-card w-full max-w-2xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-zinc-800/70 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="calculator" class="w-4 h-4 text-cyan-400 shrink-0"></i><span>เครื่องคิดเลขตีราคาด่วน &amp; สรุปใบเสนอราคา</span></h3>
+            <p class="text-[11px] opacity-70 font-mono">Pure Client-Side JS Math • รองรับทั้งจำนวนชิ้น/คอร์ส และพื้นที่ (กว้าง×ยาว)</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeQuotationModal()" class="p-1.5 rounded-lg opacity-70 hover:opacity-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-7">
+            <label class="block text-xs font-semibold mb-1">1. เลือกรายการสินค้า / บริการจากคลัง:</label>
+            <div id="quoteStoneComboWrap" class="relative">
+              <input id="quoteStoneSearchInput" type="text" autocomplete="off"
+                oninput="onQuoteStoneSearchInput()"
+                placeholder="คลิกเลือก หรือพิมพ์ค้นหาสินค้า / รหัส / ขนาด..."
+                class="sh-input w-full pl-3 pr-14 py-2 text-xs" />
+              <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                <button id="quoteStoneComboClearBtn" type="button" title="ล้างคำค้นหา" aria-label="ล้างคำค้นหา"
+                  class="hidden w-5 h-5 rounded text-slate-400 hover:text-white hover:bg-zinc-800 inline-flex items-center justify-center text-sm leading-none">&times;</button>
+                <button id="quoteStoneComboToggleBtn" type="button" title="เปิดรายการสินค้า" aria-label="เปิดรายการสินค้า"
+                  class="w-5 h-5 rounded text-slate-400 hover:text-cyan-300 inline-flex items-center justify-center text-[11px] leading-none">&#9662;</button>
+              </div>
+              <input id="quoteStoneSelect" type="hidden" value="" />
+              <div id="quoteStoneComboDropdown" role="listbox"
+                class="hidden absolute left-0 right-0 top-full mt-1 z-50 max-h-60 overflow-y-auto rounded-xl border border-cyan-500/35 bg-zinc-950/95 shadow-2xl backdrop-blur-md divide-y divide-zinc-800/70 text-xs"></div>
+            </div>
+          </div>
+          <div class="sm:col-span-5">
+            <label class="block text-xs font-semibold mb-1">โหมดการคำนวณ &amp; ราคา:</label>
+            <select id="quoteRateType" onchange="onQuoteRateTypeChange()" class="sh-input w-full px-3 py-2 text-xs">
+              <option value="unit_normal">คิดตามจำนวนหน่วย/ชิ้น (ราคาปกติ)</option>
+              <option value="unit_special">คิดตามจำนวนหน่วย/ชิ้น (ราคาพิเศษ)</option>
+              <option value="area_normal">คิดตามพื้นที่ กว้าง×ยาว (ราคาปกติ)</option>
+              <option value="area_special">คิดตามพื้นที่ กว้าง×ยาว (ราคาพิเศษ)</option>
+              <option value="custom">ระบุราคาต่อหน่วยเอง</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-7">
+            <label class="block text-[11px] opacity-75 mb-1">ชื่อสินค้า / บริการที่จะแสดงในใบสรุปรายการ:</label>
+            <input id="quoteStoneNameInput" type="text" oninput="recalcQuotation()"
+              placeholder="เช่น สินค้าพรีเมียม รุ่น A1, คอร์สดูแลผิว, บริการติดตั้ง"
+              class="sh-input w-full px-3 py-2 text-xs" />
+          </div>
+          <div class="sm:col-span-5">
+            <label class="block text-[11px] opacity-75 mb-1">ราคาต่อหน่วย (บาท):</label>
+            <input id="quoteUnitPriceInput" type="number" step="1" min="0" value="0" oninput="recalcQuotation()"
+              class="sh-input w-full px-3 py-2 text-xs font-mono font-bold text-emerald-400" />
+          </div>
+        </div>
+
+        <div class="sh-subcard p-3.5 space-y-3">
+          <div class="text-xs font-bold text-cyan-400 flex items-center justify-between">
+            <span id="quoteDimTitle">2. ระบุจำนวนสินค้า / บริการ</span>
+            <span id="quoteDimFormula" class="text-[10px] font-mono opacity-70">สูตร: ราคาต่อหน่วย × จำนวน</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div id="quoteWidthWrap" class="hidden">
+              <label class="block text-[11px] opacity-75 mb-1">ความกว้าง (ม.)</label>
+              <input id="quoteWidthInput" type="number" step="0.01" min="0" value="0.60" oninput="recalcQuotation()"
+                class="sh-input w-full px-3 py-2 text-sm font-mono font-bold" />
+            </div>
+            <div id="quoteLengthWrap" class="hidden">
+              <label class="block text-[11px] opacity-75 mb-1">ความยาว (ม.)</label>
+              <input id="quoteLengthInput" type="number" step="0.01" min="0" value="2.40" oninput="recalcQuotation()"
+                class="sh-input w-full px-3 py-2 text-sm font-mono font-bold" />
+            </div>
+            <div id="quoteQtyWrap" class="col-span-3">
+              <label class="block text-[11px] opacity-75 mb-1">จำนวน (ชิ้น / แผ่น / รายการ)</label>
+              <input id="quoteQtyInput" type="number" step="1" min="1" value="1" oninput="recalcQuotation()"
+                class="sh-input w-full px-3 py-2 text-sm font-mono font-bold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label class="block text-[11px] opacity-75 mb-1">ค่าบริการเสริม / ค่าจัดส่งเพิ่มเติม (บาท):</label>
+              <input id="quoteExtraFeeInput" type="number" step="1" min="0" value="0" oninput="recalcQuotation()"
+                class="sh-input w-full px-3 py-1.5 text-xs font-mono text-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] opacity-75 mb-1">หมายเหตุเพิ่มเติม:</label>
+              <input id="quoteWorkshopNoteInput" type="text" oninput="recalcQuotation()"
+                placeholder="เช่น เจาะหลุมซิงค์ / จัดส่งด่วน"
+                class="sh-input w-full px-3 py-1.5 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div id="quoteTotalUnitLabel" class="text-[11px] font-mono opacity-75">จำนวนรวมทั้งหมด:</div>
+            <div class="text-xl font-mono font-bold text-cyan-400"><span id="quoteTotalSqmText">1</span> <span id="quoteTotalUnitSuffix">หน่วย</span></div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] font-mono opacity-75">ราคารวมสุทธิ (Grand Total):</div>
+            <div class="text-2xl font-mono font-bold text-emerald-400"><span id="quoteTotalPriceText">0</span> บาท</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="sh-subcard p-3">
+            <div class="text-[10px] font-mono text-emerald-400 mb-1">ตัวอย่างข้อความส่งเข้าแชทลูกค้า:</div>
+            <pre id="quoteCustomerPreview" class="text-[11px] whitespace-pre-wrap font-sans leading-relaxed"></pre>
+          </div>
+          <div class="sh-subcard p-3">
+            <div class="text-[10px] font-mono text-amber-400 mb-1">ตัวอย่างใบสรุปส่งทีมงาน / ฝ่ายปฏิบัติการ:</div>
+            <pre id="quoteWorkshopPreview" class="text-[11px] whitespace-pre-wrap font-sans leading-relaxed"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-3">
+        <span id="quoteActionFeedback" class="text-xs font-mono text-emerald-400"></span>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="copyWorkshopJobSheet()"
+            class="sh-btn-outline px-4 py-2 text-xs font-bold"><i data-lucide="clipboard-list" class="w-3.5 h-3.5 mr-1.5"></i>คัดลอกใบสรุปส่งทีมงาน</button>
+          <button id="sendQuoteToChatBtn" type="button" onclick="sendQuotationToChat()"
+            class="sh-btn-primary px-4 py-2 text-xs font-bold"><i data-lucide="send" class="w-3.5 h-3.5 mr-1.5"></i>ส่งใบเสนอราคาเข้าแชท</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PRODUCT & SERVICE GALLERY & QUICK SENDER (LOCAL DB) -->
+  <!-- ===================================================================== -->
+  <div id="stoneGalleryModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="sh-card w-full max-w-6xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      <div class="px-5 py-4 border-b border-zinc-800/70 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-400">
+            <i data-lucide="images" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="images" class="w-4 h-4 text-cyan-400 shrink-0"></i><span>คลังรูปสินค้าและบริการ &amp; ส่งเข้าแชททันที (Local DB)</span></h3>
+            <p class="text-[11px] opacity-70">ค้นหาชื่อสินค้า หมวดหมู่ และกดส่งเข้าห้องแชทลูกค้าได้ทันที</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeStoneGalleryModal()" class="p-1.5 rounded-lg opacity-70 hover:opacity-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="px-5 py-3 border-b border-zinc-800/60 space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[240px]">
+            <i data-lucide="search" class="w-4 h-4 text-cyan-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="gallerySearchInput" type="text" oninput="filterStoneGallery()"
+              placeholder="พิมพ์ชื่อสินค้า, หมวดหมู่ หรือรายละเอียดที่ต้องการค้นหา..."
+              class="sh-input w-full pl-9 pr-3 py-2 text-xs" />
+          </div>
+          <label class="flex items-center gap-1.5 text-xs sh-subcard px-3 py-2 cursor-pointer">
+            <input id="galleryIncludeCaptionChk" type="checkbox" checked class="accent-cyan-400" />
+            <span>แนบชื่อรายการและราคาพร้อมรูป</span>
+          </label>
+          <span id="galleryCountBadge" class="text-xs font-mono text-cyan-400 sh-subcard px-2.5 py-1.5">0 รายการ</span>
+        </div>
+
+        <div id="galleryCategoryChips" class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="text-[10px] font-mono opacity-60 mr-1">หมวดหมู่:</span>
+          <button type="button" onclick="applyGalleryChip('')" class="sh-btn-outline px-2.5 py-0.5 rounded-full">ทั้งหมด</button>
+        </div>
+      </div>
+
+      <div id="stoneGalleryGrid" class="flex-1 overflow-y-auto p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="col-span-full text-center py-10 text-xs opacity-70">กำลังโหลดคลังรูปสินค้าและบริการ...</div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-3">
+          <span id="gallerySendStatus" class="font-mono text-emerald-400">คลิกส่งรูปให้ลูกค้าได้ทันที หรือติ๊กเลือกหลายรูป</span>
+          <span id="gallerySelectedCountBadge" class="hidden text-xs font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 border border-cyan-400/35">เลือก 0 รูป</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="galleryBatchSendBtn" type="button" onclick="typeof window.sendSelectedGalleryImages==='function' && window.sendSelectedGalleryImages()" disabled
+            class="sh-btn-primary px-4 py-2 disabled:opacity-40 disabled:cursor-not-allowed">
+            <i data-lucide="send" class="w-3.5 h-3.5 mr-1.5"></i><span>ส่งรูปที่เลือกให้ลูกค้า (Enter)</span>
+          </button>
+          <button type="button" onclick="closeStoneGalleryModal()" class="sh-btn-outline px-3.5 py-2 font-semibold">ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SANDBOX CHAT SIMULATOR (REAL PORT 4001 AI TESTER) -->
+  <!-- ===================================================================== -->
+  <div id="sandboxSimulatorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="sh-card w-full max-w-lg p-6 space-y-4 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-zinc-800/70 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="p-2 rounded-xl bg-purple-500/20 text-purple-300 inline-flex items-center justify-center"><i data-lucide="flask-conical" class="w-4 h-4 shrink-0"></i></span>
+          <div>
+            <h3 class="text-sm font-bold">จำลองแชททดสอบสมอง AI (Sandbox Simulator)</h3>
+            <p class="text-[11px] text-purple-400">ยิงเข้า `/api/sandbox/simulate-chat` ของจริงโดยไม่กวน LINE/FB ลูกค้า</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSimulatorModal()" class="opacity-70 hover:opacity-100 text-sm p-1"><i data-lucide="x" class="w-4 h-4 shrink-0"></i></button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">ชื่อลูกค้าจำลอง</label>
+          <input id="simulatedCustomerName" type="text" value="ลูกค้าทดสอบ (Sandbox)" class="sh-input w-full px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-purple-400">↩ จำลองลูกค้ากด Reply ข้อความเดิม (เว้นว่างได้)</label>
+            <button type="button" onclick="document.getElementById('simulatedReplyToText').value=''" class="text-[10px] opacity-70 hover:opacity-100">ล้างค่า</button>
+          </div>
+          <input id="simulatedReplyToText" type="text" placeholder="วางข้อความที่ต้องการ Reply..." class="sh-input w-full px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">ข้อความจำลองที่ลูกค้าพิมพ์เข้ามา</label>
+          <textarea id="simulatedUserInput" rows="4" placeholder="พิมพ์ข้อความทดสอบ เช่น สนใจสั่งซื้อสินค้า หรือ สอบถามราคา..." class="sh-input w-full p-3 text-xs"></textarea>
+        </div>
+        <div id="simulatedStatus" class="text-xs min-h-[18px]"></div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800/70">
+        <button type="button" onclick="closeSimulatorModal()" class="sh-btn-outline px-4 py-2 text-xs font-semibold">ยกเลิก</button>
+        <button id="simulatedSendBtn" type="button" onclick="submitSimulatedChat()" class="sh-btn-primary px-4 py-2 text-xs font-semibold">
+          <i data-lucide="send" class="w-3.5 h-3.5 mr-1"></i>ยิงข้อความทดสอบ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: UNIFIED LIVE CRM NEW ORDER MODAL (MULTI-ITEM BILL) -->
+  <!-- ===================================================================== -->
+  <div id="entNewOrderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="sh-card w-full max-w-2xl p-6 space-y-4 shadow-2xl relative max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-zinc-800/70 pb-3 shrink-0">
+        <div>
+          <h3 class="text-sm font-bold flex items-center gap-1.5"><i data-lucide="plus-circle" class="w-4 h-4 text-cyan-400 shrink-0"></i><span>บันทึกออเดอร์ใหม่ (รองรับบิลหลายรายการ)</span></h3>
+          <p class="text-[11px] opacity-70 mt-0.5">กด <kbd class="px-1.5 py-0.5 rounded bg-zinc-800 text-cyan-300 font-mono text-[10px]">Shift+Enter</kbd> ในช่องรายการสินค้าเพื่อเพิ่มแถวใหม่ทันที</p>
+        </div>
+        <button type="button" onclick="closeEntNewOrderModal()" class="opacity-70 hover:opacity-100 text-sm p-1"><i data-lucide="x" class="w-4 h-4 shrink-0"></i></button>
+      </div>
+
+      <form id="entNewOrderForm" onsubmit="submitEntNewOrder(event)" class="space-y-3.5 text-xs overflow-y-auto pr-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">ชื่อลูกค้า *</label>
+            <input name="customerName" type="text" required placeholder="คุณสมชาย" class="sh-input w-full px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">เบอร์โทรศัพท์ *</label>
+            <input name="phone" type="text" required placeholder="081-234-5678" class="sh-input w-full px-3 py-2 font-mono text-emerald-400" />
+          </div>
+        </div>
+
+        <!-- Multi-Item Bill Section -->
+        <div class="sh-subcard p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="font-bold text-cyan-400 flex items-center gap-1.5"><i data-lucide="package" class="w-3.5 h-3.5 shrink-0"></i><span>รายการสินค้า / บริการ (Multi-Item Bill)</span></label>
+            <button type="button" onclick="addEntOrderItemRow(true)" class="sh-btn-outline px-2.5 py-1 text-[11px] font-semibold text-cyan-400 hover:border-cyan-400">
+              + เพิ่มรายการ
+            </button>
+          </div>
+
+          <div class="hidden sm:grid grid-cols-12 gap-2 text-[10px] font-mono opacity-70 px-1">
+            <div class="col-span-5">สินค้า / บริการ *</div>
+            <div class="col-span-4">ขนาด / จำนวน</div>
+            <div class="col-span-2">ราคา (บาท)</div>
+            <div class="col-span-1 text-center">ลบ</div>
+          </div>
+
+          <div id="entOrderItemsList" class="space-y-2"></div>
+
+          <!-- Grand Total Row -->
+          <div class="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[11px] opacity-75">คำนวณยอดรวมอัตโนมัติจากทุกแถว (แอดมินแก้ตัวเลขเองได้)</span>
+            <div class="flex items-center gap-2">
+              <label for="entOrderGrandTotalInput" class="font-bold text-emerald-400 whitespace-nowrap">ยอดรวมราคา (บาท):</label>
+              <input id="entOrderGrandTotalInput" name="estimatedTotal" type="text" inputmode="decimal"
+                placeholder="0"
+                oninput="this.dataset.manualEdited='1'"
+                class="sh-input w-36 px-3 py-1.5 font-mono text-sm font-bold text-emerald-400 text-right" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">ที่อยู่จัดส่ง / หน้างาน</label>
+          <textarea name="address" rows="2" placeholder="ระบุที่อยู่จัดส่ง..." class="sh-input w-full px-3 py-2 resize-y"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">สถานะเริ่มต้น</label>
+          <select name="status" class="sh-input w-full px-3 py-2 font-semibold">
+            <option value="pending"> รอดำเนินการ (Pending)</option>
+            <option value="pending_unconfirmed"> รอทวนยอด (Unconfirmed)</option>
+            <option value="deposit_paid"> มัดจำแล้ว (Deposit Paid)</option>
+            <option value="shipped"> ส่งของแล้ว (Shipped)</option>
+            <option value="completed"> ปิดงานแล้ว (Completed)</option>
+            <option value="cancelled"> ยกเลิก (Cancelled)</option>
+          </select>
+        </div>
+
+        <div id="entNewOrderStatus" class="text-xs min-h-[18px]"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800/70">
+          <button type="button" onclick="closeEntNewOrderModal()" class="sh-btn-outline px-4 py-2 text-xs font-semibold">ยกเลิก</button>
+          <button id="entNewOrderSubmitBtn" type="submit" class="sh-btn-primary px-5 py-2 text-xs font-bold"><i data-lucide="save" class="w-3.5 h-3.5 mr-1.5"></i>บันทึกออเดอร์</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: EDIT CATALOG ITEM (PUT /api/local-db/catalog/:id) -->
+  <!-- ===================================================================== -->
+  <div id="entEditCatalogModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="sh-card w-full max-w-2xl p-6 space-y-4 shadow-2xl relative max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-zinc-800/70 pb-3 shrink-0">
+        <div>
+          <h3 class="text-sm font-bold flex items-center gap-1.5"><i data-lucide="pencil" class="w-4 h-4 text-cyan-400 shrink-0"></i><span>แก้ไขข้อมูลสินค้าในคลัง (Local Catalog DB)</span></h3>
+          <p class="text-[11px] opacity-70 mt-0.5">บันทึกทับรายการเดิมผ่าน PUT /api/local-db/catalog/:id ทันที</p>
+        </div>
+        <button type="button" onclick="closeEntEditCatalogModal()" class="opacity-70 hover:opacity-100 text-sm p-1"><i data-lucide="x" class="w-4 h-4 shrink-0"></i></button>
+      </div>
+
+      <form id="entEditCatalogForm" onsubmit="submitEntEditCatalog(event)" class="space-y-3.5 text-xs overflow-y-auto pr-1">
+        <input id="entEditCatId" name="id" type="hidden" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">หมวดหมู่ *</label>
+            <input id="entEditCatCategory" name="category" type="text" required placeholder="เช่น สินค้าขายดี / บริการ" class="sh-input w-full px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">ชื่อสินค้า / บริการ *</label>
+            <input id="entEditCatName" name="name" type="text" required placeholder="ชื่อรุ่นสินค้า" class="sh-input w-full px-3 py-2 font-semibold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">ขนาด</label>
+            <input id="entEditCatSize" name="size" type="text" placeholder="เช่น 60x60 / สแลป" class="sh-input w-full px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">หน่วย</label>
+            <input id="entEditCatUnit" name="unit" type="text" placeholder="เช่น ชิ้น / กล่อง / ตร.ม." class="sh-input w-full px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">รหัสสินค้า (SKU / บล็อก)</label>
+            <input id="entEditCatBlockCode" name="blockCode" type="text" placeholder="เช่น BK-IND-01" class="sh-input w-full px-3 py-2 font-mono" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">ราคาปกติ (บาท)</label>
+            <input id="entEditCatSlabPrice" name="slabPrice" type="number" step="any" min="0" placeholder="เช่น 1850" class="sh-input w-full px-3 py-2 font-mono" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">ราคาพิเศษ (บาท)</label>
+            <input id="entEditCatCutPrice" name="cutPrice" type="number" step="any" min="0" placeholder="เช่น 2250" class="sh-input w-full px-3 py-2 font-mono text-emerald-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">หมายเหตุ / รายละเอียด</label>
+          <textarea id="entEditCatNote" name="note" rows="2" placeholder="คุณสมบัติสินค้า หรือรายละเอียดเพิ่มเติม..." class="sh-input w-full px-3 py-2 resize-y"></textarea>
+        </div>
+
+        <div class="sh-subcard p-3 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div id="entEditCatImgPreviewWrap" class="w-16 h-16 rounded-lg sh-card border border-zinc-700 overflow-hidden flex items-center justify-center shrink-0">
+              <i data-lucide="package" class="w-5 h-5 opacity-50"></i>
+            </div>
+            <div class="flex-1 space-y-2 min-w-0">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">ลิงก์รูปภาพเดิม (imageUrl)</label>
+                <input id="entEditCatImageUrl" name="imageUrl" type="text" oninput="updateEntEditCatalogUrlPreview(this.value)" placeholder="/images_web/image1.jpg หรือ https://..." class="sh-input w-full px-2.5 py-1.5 text-[11px] font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">หรืออัปโหลดรูปใหม่จากเครื่อง (บันทึกทับรูปเดิม)</label>
+                <input id="entEditCatImageFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewEntEditCatalogImage(this)" class="w-full text-[11px] file:mr-2.5 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-cyan-500/20 file:text-cyan-300 hover:file:bg-cyan-500/30 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="entCatalogWholesaleMount"></div>
+
+        <div id="entEditCatalogStatus" class="text-xs min-h-[18px]"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800/70">
+          <button type="button" onclick="closeEntEditCatalogModal()" class="sh-btn-outline px-4 py-2 text-xs font-semibold">ยกเลิก</button>
+          <button id="entEditCatalogSubmitBtn" type="submit" class="sh-btn-primary px-5 py-2 text-xs font-bold"><i data-lucide="save" class="w-3.5 h-3.5 mr-1.5"></i>บันทึกการแก้ไข</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CORE JAVASCRIPT ENGINE (100% PORT 4001 API + GRIDSTACK + MULTI-SKIN) -->
+  <!-- ===================================================================== -->
+  <!-- Core & App UI Modules (Phase 14 Wave 5 — Chunk 1/2 + Chunk 2/2) -->
+  <script type="module" src="/modules/ui-core-entry.mjs"></script>
+  <script type="module" src="/modules/ui-app.mjs"></script>
+
+  <!-- Load Official Port 4001 Modules for 100% Full Ecosystem Compatibility -->
+  <script type="module" src="/modules/hover-preview-ui.js"></script>
+  <script type="module" src="/modules/image-lightbox-ui.js"></script>
+  <script type="module" src="/modules/gallery-multi-select-ui.js"></script>
+  <script type="module" src="/modules/gallery-view-mode.js"></script>
+  <script type="module" src="/modules/admin-settings-ui.js?v=20261128a"></script>
+  <script type="module" src="/modules/catalog-manager-ui.js"></script>
+  <script type="module" src="/modules/orders-manager-ui.js"></script>
+  <script type="module" src="/modules/theme-engine-ui.js?v=20261126c"></script>
+  <script type="module" src="/modules/channel-registry-ui.js?v=23icons"></script>
+  <script type="module" src="/modules/inbox-layout-ui.js?v=20261122"></script>
+  <script type="module" src="/modules/v2/v2-shell.mjs?v=20261126"></script>
+  <script type="module" src="/modules/round2-ui-bridge.mjs?v=20261127"></script>
+</body>
+</html>
