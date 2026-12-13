@@ -24,11 +24,7 @@ Stop settling for rigid, one-size-fits-all chatbots. With the built-in **Visual 
   - *Follow-up, CRM & Escalation:* Delay Follow-up Timer (auto-cancels if the customer replies or an admin takes over), Auto Tag & CRM Note, Payment Slip Verification & Pause Bot, Template Reply, Human Admin Handoff, and Safe HTTP Webhook.
 - **AI Flow Co-Pilot:** Describe the workflow you want and let the AI Co-Pilot draft or update the flow for you with live preview and undo.
 - **Flow Simulator & Live Trace:** Test conversations step-by-step inside the built-in simulator and inspect live execution traces before publishing to customers.
-- **Partner Export (15%/month Revenue Share):** Export your custom flow to apply as an OmniFlow Partner—built-in PII scrubbing automatically strips phone numbers, bank details, API keys, and private URLs locally before saving.
-  - *Qualification & 15%/month Payout Terms:*
-    1. Only complete, non-duplicate industry workflows submitted with Flow Simulator test proof are eligible for Marketplace approval.
-    2. Email your exported `.omnipack.json` and test proof to **`omniflow.dev2026@gmail.com`**—approved partners receive a renewable single-shop unlock token (e.g., 90-day cycles).
-    3. The **15%/month** revenue share and free license renewal apply strictly to verified, active paid subscriptions from other stores using your pack past the 30-day billing cycle *(self-referrals do not qualify)*.
+- **Partner Export (15%/month Revenue Share):** Export your custom flow as an `.omnipack.json` pack—built-in PII scrubbing automatically strips phone numbers, bank details, emails, social links, API keys, and private URLs locally before saving *(see the expandable Partner Program screening criteria at the bottom of this page)*.
 - **Seamless Continuity After 180 Days:** After the 180-day trial, only the Flow Builder locks *(your saved flows remain intact)* while your storefront automatically switches back to the **Built-in AI Brain + 4 Lifetime Core Menus** with zero downtime.
 
 ---
@@ -78,3 +74,28 @@ Open your browser at `http://127.0.0.1:4003`.
 
 Need 2+ shops, multi-staff roles (RBAC), 20+ extra channels (Shopee, TikTok Shop, Lazada, WhatsApp, etc.), AI Knowledge Hub, Deep Analytics, or to submit a Partner Flow (15%/month share):
 - **Contact Email:** [`omniflow.dev2026@gmail.com`](mailto:omniflow.dev2026@gmail.com)
+
+<details>
+<summary><strong>Click to expand: Partner Flow Screening Criteria & 15%/month Program Terms</strong></summary>
+
+### 1. Partner Benefits & 90-Day Renewal Cycles vs. 180-Day Free Trial
+- **Standard Free Core Trial:** Every Free Core user receives all 4 Core Operations menus free forever plus a full **180-day (6-month)** Flow Builder trial (other Free Core stores within their first 180 days can try Partner packs).
+- **Partner Renewal Bonus (90-Day Cycles):** Once your pack is approved for the Marketplace, after your initial 180-day trial ends you receive renewable **90-day** single-shop Flow unlock codes for your own store as long as your pack remains active and maintained *(90-day cycles prevent one-off abandoned submissions)*.
+- **15%/month Revenue Share:** Calculated strictly from **verified, active paid monthly subscriptions from other stores** using your pack past their first **30-day billing cycle** *(self-referrals on your own store do not qualify)*.
+
+### 2. The 7 Partner Flow Screening Gates
+1. **Focused Industry Solution & Originality:** Must solve a concrete business workflow (e.g., clinic/beauty, restaurant/cafe, curtains/glass/construction, repair/service, booking/rental, specialty retail) and must not duplicate starter templates already included free.
+2. **Natural Customer Experience & Mandatory Human Handoff:** Messages must be polite, concise, and mobile-friendly (never overwhelming customers with 5–6 questions at once), and **must include clear routing to a live human admin** when the customer asks for a person, files a complaint/claim, or fails twice to clarify (never loop endlessly).
+3. **15-Minute Store Portability:** Must not hardcode prompts or conditions tied only to the creator's brand/menu, and must include a **short store setup guide plus 5–10 sample catalog items** explaining where to enter prices and units.
+4. **Graph Integrity & HardGuard Price Safety:** Maximum **25 nodes** (file size `<= 512 KB`), clean non-looping wiring, deterministic pricing bound to real catalog prices (no fake fixed prices or instructions allowing the AI to invent/discount prices), and zero unsafe scripts, prompt injections, external URLs, or residual PII.
+5. **Legal Compliance & Anti-Spam Safety:** No gray-market/illegal businesses, no illegal/exaggerated medical or financial claims, and follow-up delay timers must respect healthy intervals compliant with Facebook 24h rules and LINE OA anti-spam policies.
+6. **6-Case Simulator Stress Test Proof:** Must pass and attach **Flow Simulator** proof for all 6 scenarios: **(1)** normal purchase completion, **(2)** out-of-catalog/unpriced item inquiry, **(3)** incomplete size or unit, **(4)** customer haggling or prompt-injection attempts to lower prices, **(5)** product image or payment slip upload with proper bot pause, and **(6)** cancellation or human-agent escalation *(packs already tested in live customer traffic with anonymized chat logs receive priority review)*.
+7. **Original Work & Post-Launch Maintenance:** Must be your original creation and maintained within **7–14 days** if stores report issues *(repeated unresolved defects or abandoned packs may be delisted, ending free renewal codes and revenue share)*.
+
+### 3. Submission Checklist (`omniflow.dev2026@gmail.com`)
+1. Exported `.omnipack.json` file from OmniFlow's Partner Export modal
+2. Industry pack title, storefront summary, **short store setup guide & 5–10 sample catalog items**
+3. Screenshots or a short screen recording of **Flow Simulator test results covering all 6 scenarios** *(plus anonymized live-chat transcripts if available)*
+4. Your store's **Machine ID** (to issue your renewable 90-day Partner Flow unlock token upon approval)
+
+</details>
