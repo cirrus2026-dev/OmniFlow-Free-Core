@@ -78,8 +78,8 @@
       document.documentElement.setAttribute('data-bar-style', navLayout === 'sidebar' ? 'minimal' : barStyle);
       try {
         const themeCfg = JSON.parse(localStorage.getItem('omniflow_theme_config_v1') || '{}');
-        const hex = String(themeCfg.backdropHex || '').trim();
-        let isLight = localStorage.getItem('omniflow_ep2_skin_v1') === 'clean-light';
+        const hex = String(themeCfg?.backdropHex || '').trim();
+        let isLight = localStorage.getItem('omniflow_ep2_skin_v1') !== 'zinc-dark';
         if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
           const r = parseInt(hex.slice(1, 3), 16) / 255;
           const g = parseInt(hex.slice(3, 5), 16) / 255;
@@ -88,6 +88,8 @@
         }
         document.documentElement.setAttribute('data-skin', isLight ? 'clean-light' : 'zinc-dark');
         document.documentElement.classList.toggle('dark', !isLight);
+        const rawScale = String(themeCfg?.uiScale || 'auto').trim();
+        document.documentElement.setAttribute('data-ui-scale', /^(auto|100|115|125|140|150)$/.test(rawScale) ? rawScale : 'auto');
       } catch {}
     })();
   </script>

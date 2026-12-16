@@ -111,28 +111,28 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Clean Light overrides synced with Modal Single Source Theme Engine */
+/* Clean Light overrides synced with Single Source Theme Engine (theme-css-builder.mjs) */
 html[data-skin="clean-light"] .sh-card,
 html[data-skin="clean-light"] .aether-panel,
-html[data-skin="clean-light"] .grid-stack > .grid-stack-item > .grid-stack-item-content {
-  border-color: #cbd5e1 !important;
+html[data-skin="clean-light"] body:not(.layout-edit-mode) .grid-stack > .grid-stack-item > .grid-stack-item-content {
+  border-color: var(--border-main, #cbd5e1);
   color: #0f172a !important;
 }
 html[data-skin="clean-light"] .sh-subcard {
-  border-color: #cbd5e1 !important;
+  border-color: var(--border-main, #cbd5e1);
   color: #0f172a !important;
 }
-html[data-skin="clean-light"] .text-white,
+html[data-skin="clean-light"] .text-white:not(.omni-mask-input),
 html[data-skin="clean-light"] .text-zinc-100,
 html[data-skin="clean-light"] .text-slate-100,
 html[data-skin="clean-light"] .text-slate-200 {
   color: #0f172a !important;
 }
-/* คงสีตัวอักษรสว่างบนกรอบแชทพื้นเข้มและแถบ Quote ในโหมด Clean Light */
-html[data-skin="clean-light"] #chatMessageFeed .bg-cyan-950\/80,
-html[data-skin="clean-light"] #chatMessageFeed .bg-purple-950\/75,
-html[data-skin="clean-light"] #adminReplyQuoteBanner {
-  color: #f8fafc !important;
+/* ปรับฟองแชทโทนม่วงในโหมดสว่างให้อ่านชัดคู่กับ theme-css-builder.mjs */
+html[data-skin="clean-light"] #chatMessageFeed .bg-purple-950\/75 {
+  background-color: rgba(243, 232, 255, 0.88) !important;
+  border-color: rgba(168, 85, 247, 0.35) !important;
+  color: #3b0764 !important;
 }
 html[data-skin="clean-light"] .text-slate-300,
 html[data-skin="clean-light"] .text-zinc-300,
@@ -140,26 +140,10 @@ html[data-skin="clean-light"] .text-slate-400,
 html[data-skin="clean-light"] .text-zinc-400 {
   color: #475569 !important;
 }
-html[data-skin="clean-light"] :not(#rwAdminSettingsModal):not(#omniThemeModal) > .bg-slate-950:not(.fixed),
-html[data-skin="clean-light"] :not(#rwAdminSettingsModal):not(#omniThemeModal) > .bg-slate-900:not(.fixed),
-html[data-skin="clean-light"] .sh-card .bg-slate-900\/90,
-html[data-skin="clean-light"] .sh-card .bg-zinc-900 {
-  background-color: #f1f5f9 !important;
-}
-/* รักษาหน้าต่าง Modal ตั้งค่า (#rwAdminSettingsModal) ให้เป็นพื้นเข้มอ่านง่ายและคลิกปิดได้ 100% ทุกโหมดสกิน */
+/* ฉากหลังมืดโปร่งแสงสำหรับ Backdrop ของหน้าต่าง Modal */
 #rwAdminSettingsModal,
 #omniThemeModal {
   background-color: rgba(2, 6, 23, 0.78) !important;
-}
-html[data-skin="clean-light"] #rwAdminSettingsModal,
-html[data-skin="clean-light"] #rwAdminSettingsModal .text-white,
-html[data-skin="clean-light"] #rwAdminSettingsModal .text-slate-100,
-html[data-skin="clean-light"] #rwAdminSettingsModal .text-slate-200 {
-  color: #f8fafc !important;
-}
-html[data-skin="clean-light"] #rwAdminSettingsModal .text-slate-300,
-html[data-skin="clean-light"] #rwAdminSettingsModal .text-slate-400 {
-  color: #94a3b8 !important;
 }
 html[data-skin="clean-light"] .border-slate-800,
 html[data-skin="clean-light"] .border-slate-800\/90,
@@ -169,7 +153,7 @@ html[data-skin="clean-light"] .border-zinc-800 {
 }
 html[data-skin="clean-light"] .text-cyan-300,
 html[data-skin="clean-light"] .text-cyan-200 {
-  color: #0369a1 !important;
+  color: var(--omni-primary, #0369a1) !important;
 }
 html[data-skin="clean-light"] .text-emerald-300 {
   color: #047857 !important;
