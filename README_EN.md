@@ -32,7 +32,7 @@ Stop settling for rigid, one-size-fits-all chatbots. With the built-in **Visual 
 ## <img src="docs/icons/sparkles.svg" width="20" height="20" align="absmiddle" alt="" /> Full Free Core Capabilities (Free Forever — 1 Main Shop)
 
 ### 1. Lifetime Core Operations (4 Main Menus — Unlimited Days)
-- <img src="docs/icons/layout-dashboard.svg" width="16" height="16" align="absmiddle" alt="" /> **Command Center (Dashboard):** Daily sales & KPI summary, 3-step Launchpad, customizable drag-and-pin dashboard grid, Bot Health diagnostics (`#canary`), and Theme Engine (Dark / Clean Light / System + custom wallpaper).
+- <img src="docs/icons/layout-dashboard.svg" width="16" height="16" align="absmiddle" alt="" /> **Command Center (Dashboard):** Daily sales & KPI summary, 3-step Launchpad with a quick **`ตั้งค่าก่อนเริ่มใช้งาน` Facebook video guide**, customizable drag-and-pin dashboard grid, Bot Health diagnostics (`#canary`), **6 curated Light/Dark themes (4 Light + 2 Dark)**, custom wallpaper opacity controls, and **automatic 2K/4K UI Scaling (`UI Scale`)**.
 - <img src="docs/icons/messages-square.svg" width="16" height="16" align="absmiddle" alt="" /> **Unified Inbox & Live AI Chat:** Connect **LINE OA**, <img src="docs/icons/icon-facebook.svg" width="16" height="16" align="absmiddle" alt="" /> **Facebook Messenger**, **WhatsApp**, plus **20 additional BETA channels** unlocked for live testing (1 main shop), seamless AI + human takeover (`#bot` / `#บอท` pause & resume), **Floating PiP Chat Window** (always-on-top or draggable in-page dock), Sandbox Chat Simulator with message replay, Image-to-Catalog visual matching, CRM notes, and quick replies.
 - <img src="docs/icons/receipt.svg" width="16" height="16" align="absmiddle" alt="" /> **Orders & Customers (CRM):** Multi-item invoicing, customizable PDF receipts/quotations with your store header & logo, automatic stock deduction on deposit, **payment slip & duplicate-slip verification** (with PromptPay QR support), and UTF-8 Excel/CSV export.
 - <img src="docs/icons/boxes.svg" width="16" height="16" align="absmiddle" alt="" /> **Inventory & Pricing (Catalog):** Manage products, images, and stock levels, customize 2-tier price column labels and wholesale quantity discounts, lock catalog edits with a Catalog PIN, and protect every quote with deterministic **HardGuard** price checks.
@@ -40,7 +40,7 @@ Stop settling for rigid, one-size-fits-all chatbots. With the built-in **Visual 
 ### 2. Settings, AI Freedom & Local Security (Free Forever)
 - <img src="docs/icons/cpu.svg" width="16" height="16" align="absmiddle" alt="" /> **Multi-Provider AI Brain:** Connect **Cloud AI** (Gemini, OpenAI, Claude, Groq, DeepSeek, Grok, Qwen, OpenRouter) or run **100% Private Local AI** at zero API cost (Ollama, LM Studio).
 - <img src="docs/icons/globe.svg" width="16" height="16" align="absmiddle" alt="" /> **Free Built-in Quick Tunnel:** Spin up a public HTTPS Webhook URL in one click for LINE/Facebook without renting a server.
-- <img src="docs/icons/clock.svg" width="16" height="16" align="absmiddle" alt="" /> **Store Hours & 24h VIP Exempt List:** Configure operating hours while allowing selected VIP customer IDs to chat with the bot 24/7.
+- <img src="docs/icons/clock.svg" width="16" height="16" align="absmiddle" alt="" /> **Store Hours & 24h VIP Exempt List:** Configure operating hours (including overnight schedules) and pick individual VIP customers directly from chat threads for 24/7 bot replies.
 - <img src="docs/icons/shield-check.svg" width="16" height="16" align="absmiddle" alt="" /> **Self-Hosted Security & Tamper Seal:** All data stays in local SQLite on your machine, paired with Auto-Lock screen timer, Admin PIN guard, sound & desktop toast notifications, Windows Boot Auto-Start generator, and cryptographic file integrity verification.
 
 ---
@@ -63,16 +63,21 @@ Open your browser at `http://127.0.0.1:4003`.
 
 ## <img src="docs/icons/rocket.svg" width="20" height="20" align="absmiddle" alt="" /> Quick Start Guide (4 Steps to Go Live)
 
+> - 📘 **Book 1 — Quick Start Illustrated Manual (8 Pages):** [`OmniFlow_เริ่มต้นใช้งานไว.pdf`](OmniFlow_เริ่มต้นใช้งานไว.pdf)
+> - 📕 **Book 2 — Complete Step-by-Step User Manual (All Buttons & Screens):** [`OmniFlow_คู่มือใช้งานฉบับเต็ม.pdf`](OmniFlow_คู่มือใช้งานฉบับเต็ม.pdf)
+> - 🎬 **Setup Tutorial Video (Facebook):** [Watch Pre-Launch Setup Guide](https://www.facebook.com/reel/1115372978187897)
+
 1. **Create Your Store Owner Account:** Enter your store details and set a password to initialize your local workspace.
-2. **Connect Your AI Brain (Settings ➔ AI Brain & Models):** Choose a Cloud API or Local AI provider (such as Ollama or LM Studio), paste your API key, test the connection, and save.
-3. **Add Products & Prices:** Open **Inventory & Pricing** to add items, prices, and product images, then click **Sync Catalog**.
-4. **Connect Messaging Channels (Settings ➔ Profile & Channels):** Enable **LINE OA**, **Facebook**, **WhatsApp**, or any of the **20 BETA channels**, paste your credentials, save, and copy the Webhook URL into your platform settings.
+2. **Connect Your AI Brain (All-in-One Settings ➔ AI Brain & Models):** Click any of the 11 AI brand icons (Cloud API or Local AI like Ollama / LM Studio), paste your API key, click **Scan & Rank Models** to verify and select a model, and click **Save Settings**.
+3. **Add Products & Prices:** Open **Inventory & Pricing** to add items, 2-tier prices, and product images (up to 8 MB), then click **Sync Catalog**.
+4. **Connect Messaging Channels (All-in-One Settings ➔ Profile & Channels):** Use the **3-column channel selector** to enable **LINE OA**, **Facebook**, **WhatsApp**, or any of the **20 BETA channels**, paste your credentials, click **Save Settings**, and copy the Webhook URL into your platform settings *(includes built-in white-label **`/privacy`** and **`/data-deletion`** pages ready for Facebook Messenger App Review)*.
 
 ---
 
 ## <img src="docs/icons/message-circle.svg" width="20" height="20" align="absmiddle" alt="" /> Upgrade / Partner Program / Contact
 
 Need 2+ shops (Multi-Shop isolation), multi-staff roles (RBAC), Broadcast campaigns, AI Knowledge Hub, Deep Analytics, ERP Sync, Custom Named Domain, or to submit a Partner Flow (15%/month share):
+- **3-Month Welcome Promo (Starter / Pro / Enterprise Monthly):** **Month 1 -50%** (`฿745` / `฿1,495` / `฿2,995`) • **Month 2 -25%** • **Month 3 -15%** • Month 4+ standard rate *(manual monthly renewal, no auto-charge — or save **25% with 3 months free** on Yearly)*
 - **Contact Email:** [`omniflow.dev2026@gmail.com`](mailto:omniflow.dev2026@gmail.com)
 
 <details>
