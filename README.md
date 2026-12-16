@@ -2,7 +2,7 @@
   <strong>ภาษาไทย</strong> | <a href="README_EN.md">English</a>
 </p>
 
-# OmniFlow Free Core (v1.0.1)
+# OmniFlow Free Core (v1.0.2)
 
 **AI Sales & Smart Operations for SMEs** — ระบบผู้ช่วย AI ปิดการขายและจัดการแชทลูกค้าสำหรับร้านค้าออนไลน์ ติดตั้งและรันบนเครื่องของคุณเอง ข้อมูลร้านค้าเป็นความลับ 100%
 
@@ -33,7 +33,7 @@
 
 ### 1. เมนูหลักฟรีตลอดชีพ (4 Core Operations — ไม่จำกัดวัน)
 - <img src="docs/icons/layout-dashboard.svg" width="16" height="16" align="absmiddle" alt="" /> **ศูนย์บัญชาการ (Command Center):** สรุปยอดขายและสถิติวันนี้ (Daily KPI), การ์ดเริ่มต้น 3 ขั้น, ลากจัดเรียงและปักหมุดการ์ดหน้าจอได้ตามชอบ, ระบบตรวจสุขภาพบอท (`#canary`), พร้อมปรับธีมสี (Dark / Clean Light / System) และภาพพื้นหลัง
-- <img src="docs/icons/messages-square.svg" width="16" height="16" align="absmiddle" alt="" /> **ห้องแชทรวมศูนย์ (Unified Inbox):** เชื่อมต่อ **LINE OA** และ <img src="docs/icons/icon-facebook.svg" width="16" height="16" align="absmiddle" alt="" /> **Facebook Messenger** (1 ร้านหลัก), แชทสดร่วมกับแอดมิน (`#บอท` / `#bot` พัก-เปิดบอททันที), **หน้าต่างแชทลอย (Floating PiP)** ซ้อนทับโปรแกรมอื่นได้, โหมดจำลองแชททดสอบพร้อมย้อนเวลาข้อความ, สแกนรูปเทียบคลังสินค้า, โน้ตลูกค้า, และข้อความตอบด่วน
+- <img src="docs/icons/messages-square.svg" width="16" height="16" align="absmiddle" alt="" /> **ห้องแชทรวมศูนย์ (Unified Inbox):** เชื่อมต่อ **LINE OA**, <img src="docs/icons/icon-facebook.svg" width="16" height="16" align="absmiddle" alt="" /> **Facebook Messenger**, **WhatsApp** และเปิดให้ทดลองเชื่อมต่อช่องทางแชทอื่นอีก **20 แพลตฟอร์ม (BETA)** ฟรี (1 ร้านหลัก), แชทสดร่วมกับแอดมิน (`#บอท` / `#bot` พัก-เปิดบอททันที), **หน้าต่างแชทลอย (Floating PiP)** ซ้อนทับโปรแกรมอื่นได้, โหมดจำลองแชททดสอบพร้อมย้อนเวลาข้อความ, สแกนรูปเทียบคลังสินค้า, โน้ตลูกค้า, และข้อความตอบด่วน
 - <img src="docs/icons/receipt.svg" width="16" height="16" align="absmiddle" alt="" /> **ออเดอร์ & ลูกค้า (Orders & CRM):** เปิดบิลหลายรายการ, ออกใบเสนอราคา/ใบเสร็จ PDF (ตั้งหัวบิลและโลโก้ร้านเองได้), ตัดสต็อกอัตโนมัติเมื่อวางมัดจำ, **ตรวจสลิปโอนเงิน & กันสลิปซ้ำ** (รองรับ PromptPay QR), และส่งออกไฟล์ Excel (CSV ภาษาไทย)
 - <img src="docs/icons/boxes.svg" width="16" height="16" align="absmiddle" alt="" /> **คลังสินค้า & ราคา (Inventory & Pricing):** จัดการสินค้า รูปภาพ และสต็อก, ตั้งชื่อหัวคอลัมน์ราคา 2 ชั้น และราคาขายส่งแบบขั้นบันได, ตั้งรหัส PIN ล็อกการแก้ราคาคลัง, พร้อมเกราะ **HardGuard** ป้องกัน AI แต่งราคาเองผิดจากคลัง
 
@@ -48,7 +48,7 @@
 ## <img src="docs/icons/package.svg" width="20" height="20" align="absmiddle" alt="" /> วิธีติดตั้งและเปิดใช้งาน (1 คลิกพร้อมใช้)
 
 ### วิธีที่ 1: บน Windows (แนะนำสำหรับร้านค้าทั่วไป)
-1. กดที่เมนู **`Releases`** ทางขวามือ ➔ ดาวน์โหลดไฟล์ **`OmniFlow-Free-Core-v1.0.1.zip`** แล้วแตกไฟล์ *(หรือกด **`<> Code`** ➔ **`Download ZIP`**)*
+1. กดที่เมนู **`Releases`** ทางขวามือ ➔ ดาวน์โหลดไฟล์ **`OmniFlow-Free-Core-v1.0.2.zip`** แล้วแตกไฟล์ *(หรือกด **`<> Code`** ➔ **`Download ZIP`**)*
 2. ดับเบิลคลิกไฟล์ **`Start-OmniFlow.bat`** ในโฟลเดอร์ที่แตกออกมา
    - ระบบจะเตรียมเครื่องมือที่จำเป็น, สร้างคีย์ความปลอดภัย, และเปิดหน้าเว็บ `http://127.0.0.1:4003` ให้อัตโนมัติ
 

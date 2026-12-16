@@ -2,7 +2,7 @@
   <a href="README.md">ภาษาไทย</a> | <strong>English</strong>
 </p>
 
-# OmniFlow Free Core (v1.0.1)
+# OmniFlow Free Core (v1.0.2)
 
 **AI Sales & Smart Operations for SMEs** — A self-hosted AI sales assistant and omnichannel customer chat platform for online stores. Installed and run locally on your own machine so 100% of your store data stays private.
 
@@ -33,7 +33,7 @@ Stop settling for rigid, one-size-fits-all chatbots. With the built-in **Visual 
 
 ### 1. Lifetime Core Operations (4 Main Menus — Unlimited Days)
 - <img src="docs/icons/layout-dashboard.svg" width="16" height="16" align="absmiddle" alt="" /> **Command Center (Dashboard):** Daily sales & KPI summary, 3-step Launchpad, customizable drag-and-pin dashboard grid, Bot Health diagnostics (`#canary`), and Theme Engine (Dark / Clean Light / System + custom wallpaper).
-- <img src="docs/icons/messages-square.svg" width="16" height="16" align="absmiddle" alt="" /> **Unified Inbox & Live AI Chat:** Connect **LINE OA** and <img src="docs/icons/icon-facebook.svg" width="16" height="16" align="absmiddle" alt="" /> **Facebook Messenger** (1 main shop), seamless AI + human takeover (`#bot` / `#บอท` pause & resume), **Floating PiP Chat Window** (always-on-top or draggable in-page dock), Sandbox Chat Simulator with message replay, Image-to-Catalog visual matching, CRM notes, and quick replies.
+- <img src="docs/icons/messages-square.svg" width="16" height="16" align="absmiddle" alt="" /> **Unified Inbox & Live AI Chat:** Connect **LINE OA**, <img src="docs/icons/icon-facebook.svg" width="16" height="16" align="absmiddle" alt="" /> **Facebook Messenger**, **WhatsApp**, plus **20 additional BETA channels** unlocked for live testing (1 main shop), seamless AI + human takeover (`#bot` / `#บอท` pause & resume), **Floating PiP Chat Window** (always-on-top or draggable in-page dock), Sandbox Chat Simulator with message replay, Image-to-Catalog visual matching, CRM notes, and quick replies.
 - <img src="docs/icons/receipt.svg" width="16" height="16" align="absmiddle" alt="" /> **Orders & Customers (CRM):** Multi-item invoicing, customizable PDF receipts/quotations with your store header & logo, automatic stock deduction on deposit, **payment slip & duplicate-slip verification** (with PromptPay QR support), and UTF-8 Excel/CSV export.
 - <img src="docs/icons/boxes.svg" width="16" height="16" align="absmiddle" alt="" /> **Inventory & Pricing (Catalog):** Manage products, images, and stock levels, customize 2-tier price column labels and wholesale quantity discounts, lock catalog edits with a Catalog PIN, and protect every quote with deterministic **HardGuard** price checks.
 
@@ -48,7 +48,7 @@ Stop settling for rigid, one-size-fits-all chatbots. With the built-in **Visual 
 ## <img src="docs/icons/package.svg" width="20" height="20" align="absmiddle" alt="" /> Installation & 1-Click Launch
 
 ### Option 1: Windows (Recommended for Store Owners)
-1. Click **`Releases`** on the right sidebar ➔ download **`OmniFlow-Free-Core-v1.0.1.zip`** and extract it *(or click **`<> Code`** ➔ **`Download ZIP`**)*.
+1. Click **`Releases`** on the right sidebar ➔ download **`OmniFlow-Free-Core-v1.0.2.zip`** and extract it *(or click **`<> Code`** ➔ **`Download ZIP`**)*.
 2. Double-click **`Start-OmniFlow.bat`** inside the extracted folder.
    - It automatically prepares Node.js, installs required packages, generates security keys, and opens `http://127.0.0.1:4003`.
 
