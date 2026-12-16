@@ -2,7 +2,7 @@
   <a href="README.md">ภาษาไทย</a> | <strong>English</strong>
 </p>
 
-# OmniFlow Free Core (v1.0.2)
+# OmniFlow Free Core (v1.0.3)
 
 **AI Sales & Smart Operations for SMEs** — A self-hosted AI sales assistant and omnichannel customer chat platform for online stores. Installed and run locally on your own machine so 100% of your store data stays private.
 
@@ -48,7 +48,7 @@ Stop settling for rigid, one-size-fits-all chatbots. With the built-in **Visual 
 ## <img src="docs/icons/package.svg" width="20" height="20" align="absmiddle" alt="" /> Installation & 1-Click Launch
 
 ### Option 1: Windows (Recommended for Store Owners)
-1. Click **`Releases`** on the right sidebar ➔ download **`OmniFlow-Free-Core-v1.0.2.zip`** and extract it *(or click **`<> Code`** ➔ **`Download ZIP`**)*.
+1. Click **`Releases`** on the right sidebar ➔ download **`OmniFlow-Free-Core-v1.0.3.zip`** and extract it *(or click **`<> Code`** ➔ **`Download ZIP`**)*.
 2. Double-click **`Start-OmniFlow.bat`** inside the extracted folder.
    - It automatically prepares Node.js, installs required packages, generates security keys, and opens `http://127.0.0.1:4003`.
 
@@ -66,13 +66,13 @@ Open your browser at `http://127.0.0.1:4003`.
 1. **Create Your Store Owner Account:** Enter your store details and set a password to initialize your local workspace.
 2. **Connect Your AI Brain (Settings ➔ AI Brain & Models):** Choose a Cloud API or Local AI provider (such as Ollama or LM Studio), paste your API key, test the connection, and save.
 3. **Add Products & Prices:** Open **Inventory & Pricing** to add items, prices, and product images, then click **Sync Catalog**.
-4. **Connect Messaging Channels (Settings ➔ Profile & Channels):** Enable **LINE OA** or **Facebook**, paste your channel credentials, save, and copy the Webhook URL into your platform settings.
+4. **Connect Messaging Channels (Settings ➔ Profile & Channels):** Enable **LINE OA**, **Facebook**, **WhatsApp**, or any of the **20 BETA channels**, paste your credentials, save, and copy the Webhook URL into your platform settings.
 
 ---
 
 ## <img src="docs/icons/message-circle.svg" width="20" height="20" align="absmiddle" alt="" /> Upgrade / Partner Program / Contact
 
-Need 2+ shops, multi-staff roles (RBAC), 20+ extra channels (Shopee, TikTok Shop, Lazada, WhatsApp, etc.), AI Knowledge Hub, Deep Analytics, or to submit a Partner Flow (15%/month share):
+Need 2+ shops (Multi-Shop isolation), multi-staff roles (RBAC), Broadcast campaigns, AI Knowledge Hub, Deep Analytics, ERP Sync, Custom Named Domain, or to submit a Partner Flow (15%/month share):
 - **Contact Email:** [`omniflow.dev2026@gmail.com`](mailto:omniflow.dev2026@gmail.com)
 
 <details>

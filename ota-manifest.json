@@ -1,14 +1,14 @@
 {
   "product": "OmniFlow Standalone",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minSupportedVersion": "",
   "channel": "stable",
   "releaseDate": "2026-12-16",
   "changelog": [
-    "ปลดล็อกทุกช่องทางแชทให้ทดลองใช้ฟรีพร้อมป้าย BETA (LINE/FB/WhatsApp ผ่านการทดสอบใช้งานจริงแล้ว)",
-    "เพิ่มปุ่มคลิปสอนตั้งค่าก่อนเริ่มใช้งาน (Facebook) บนการ์ดเริ่มต้น 3 ขั้นตอน",
-    "อัปเกรดหน้าชำระเงินแสดงส่วนลดเดือนแรก -50% และตารางโปร 3 เดือน + แก้ไขช่องทางติดต่อส่งสลิปและปิดครบจุดตรวจโค้ด"
+    "แก้ไขตัวบันทึกและโหลดคีย์ช่องทางแชทในรุ่น Free Core ให้บันทึก WhatsApp และอีก 20 ช่องทาง BETA ได้จริง 100%",
+    "ขยายเวลาหมดอายุการอัปเดต OTA จาก 30 เป็น 90 วินาที รองรับเครื่องที่สแกนไวรัสช้า",
+    "ปลดล็อกทุกช่องทางแชทพร้อมป้าย BETA (LINE/FB/WhatsApp ไม่ติด BETA), ปุ่มคลิปสอน FB และหน้าชำระเงินส่วนลด 3 เดือน"
   ],
-  "patchUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/patches/omniflow-patch-v1.0.2.zip",
-  "sha256": "4176bf2081c9adb6b0f1983f58ed541293234eb3a94096ff8cc316b8c4ba88cc"
+  "patchUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/patches/omniflow-patch-v1.0.3.zip",
+  "sha256": "4009833d4f24b5ac492ef71f4349f03eb994d9c26923c56965f0b02260aebb89"
 }
