@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title OmniFlow Free Core v1.0.3 - 1-Click Launcher
+title OmniFlow Free Core v1.0.4 - 1-Click Launcher
 
 set "SCRIPT_DIR=%~dp0"
 set "GW_DIR=%SCRIPT_DIR%gateway"
