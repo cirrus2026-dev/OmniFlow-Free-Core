@@ -1,15 +1,14 @@
 {
   "product": "OmniFlow Standalone",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "minSupportedVersion": "",
   "channel": "stable",
-  "releaseDate": "2026-12-20",
+  "releaseDate": "2026-12-21",
   "changelog": [
-    "เพิ่มระบบนับยอดติดตั้งและ Funnel นิรนาม 100% (0-PII) ปิดได้ในหน้าบัญชีและความปลอดภัย",
-    "เพิ่มระบบสำรองข้อมูลรายวันอัตโนมัติ (.omnibak) ย้ายเครื่องและกู้คืนข้อมูลได้ในคลิกเดียว",
-    "อัปเกรดอัปโหลดรูปคลังสินค้าสูงสุด 12 MB, Popup หมายเหตุหลายบรรทัด และนำเข้า-ส่งออก CSV ไม่แตกแถว",
-    "ปรับปรุงปุ่มเลื่อนลำดับสมอง AI, ระบบชำระเงิน PromptPay และความเสถียรทั้งระบบ"
+    "ยกระดับความปลอดภัยคลาวด์ CSRF Webhook และคงคีย์เดิมตลอดชีพ",
+    "ปรับปรุงความเสถียรเปิดร้าน 24 ชม. กวาดไฟล์แนบ ฐานข้อมูล และกู้คืนข้อมูลบน Windows",
+    "อัปเกรดตัวเปิดโปรแกรม ตัวอัปเกรดทับรุ่นฟรี ระบบพาร์ตเนอร์ และหน้าเว็บขายล่าสุด"
   ],
-  "patchUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/patches/omniflow-patch-v1.0.4.zip",
-  "sha256": "298bb21e7a2ef68d9e677333b8d6857f6482c5f294d12dc8b9ff3b7f63e69fc9"
+  "patchUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/patches/omniflow-patch-v1.0.5.zip",
+  "sha256": "9054ee9dd921ae272ed64dc4cc76b343cbd8aba0dba60fe52b979a3c8dd52a13"
 }
