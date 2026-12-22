@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniFlow Enterprise — Production Engine (shadcn-admin 2.2.1)</title>
+  <title>OmniFlow</title>
+  <meta name="theme-color" content="#f1f5f9" />
   <link rel="icon" type="image/png" href="/logo.png?v=5" />
   <script src="/modules/ui-security-bridge.js"></script>
   <script src="/modules/ui-dom-xss-guard.js"></script>
@@ -424,21 +425,21 @@
         <!-- LEFT PANE: Customer Conversations List -->
         <aside id="inboxLeftPane" style="width: 340px;" class="w-full lg:w-[340px] shrink-0 border-b lg:border-b-0 lg:border-r border-zinc-800/70 flex flex-col min-h-0">
           <div class="p-3.5 border-b border-zinc-800/70 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h2 class="text-sm font-bold flex items-center gap-2">
-                <i data-lucide="inbox" class="w-4 h-4 text-cyan-400"></i>
-                <span>กล่องแชทรวมทุกช่องทาง</span>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold flex items-center gap-2 min-w-0">
+                <i data-lucide="inbox" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                <span class="truncate">กล่องแชทรวมทุกช่องทาง</span>
               </h2>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5 shrink-0">
                 <button id="inboxSoundToggleBtn" type="button" aria-pressed="true" title="เปิดเสียงแจ้งเตือนอยู่ (คลิกเพื่อปิด)"
-                  class="sh-btn-outline px-2 py-1 rounded-lg text-[11px] flex items-center gap-1">
+                  class="sh-btn-outline px-2 py-1 rounded-lg text-[11px] flex items-center gap-1 shrink-0">
                   <i data-lucide="volume-2" class="w-3.5 h-3.5 shrink-0"></i>
                 </button>
                 <button id="openSimulatorBtn" type="button" onclick="openSimulatorModal()"
-                  class="hidden px-2 py-0.5 rounded-lg bg-purple-600/25 hover:bg-purple-600/40 text-purple-300 border border-purple-400/40 text-[11px] font-semibold transition flex items-center gap-1">
+                  class="hidden px-2 py-1 rounded-lg bg-purple-600/25 hover:bg-purple-600/40 text-purple-300 border border-purple-400/40 text-[11px] font-semibold transition flex items-center gap-1 whitespace-nowrap shrink-0">
                   <i data-lucide="flask-conical" class="w-3.5 h-3.5 shrink-0"></i><span>จำลองแชท</span>
                 </button>
-                <span class="text-[10px] font-mono opacity-60">Sync 3s</span>
+                <span class="text-[10px] font-mono opacity-60 whitespace-nowrap shrink-0">Sync 3s</span>
               </div>
             </div>
 
@@ -509,8 +510,8 @@
                   <option value="completed"> ปิดจ็อบ/ส่งของแล้ว (Completed)</option>
                 </select>
 
-                <span id="activeModeBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/35">
-                   AI บอทกำลังดูแล
+                <span id="activeModeBadge" class="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/35">
+                  <i data-lucide="bot" class="w-3.5 h-3.5 shrink-0"></i><span>AI บอทกำลังดูแล</span>
                 </span>
                 <button id="activeTakeoverToggleBtn" type="button" onclick="toggleActiveTakeover()"
                   class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition flex items-center gap-1.5">
@@ -666,13 +667,13 @@
     <!-- VIEW 3: LIVE ORDERS & CRM MANAGER (100% REAL PORT 4001 API) -->
     <!-- =================================================================== -->
     <section id="viewOrdersEnterprise" class="hidden flex-1 p-4 sm:p-6 w-full max-w-none mx-auto space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="sh-card px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
             <i data-lucide="clipboard-list" class="w-4 h-4 text-cyan-400 mr-1.5"></i><span>ทะเบียนออเดอร์ &amp; ลูกค้า (Live CRM)</span>
             <span class="badge-live">Live DB</span>
           </h2>
-          <p class="text-xs opacity-70 mt-1">เชื่อมต่อฐานข้อมูลจริง `/api/local-db/orders` — เปลี่ยนสถานะออเดอร์, แก้จำนวน/ยอดประเมินสด, ลบรายการ, เปิดห้องแชทลูกค้า หรือ Export CSV ได้ทันที</p>
+          <p class="text-xs opacity-70 mt-1">เปลี่ยนสถานะออเดอร์, แก้จำนวน/ยอดประเมินสด, ลบรายการ, เปิดห้องแชทลูกค้า หรือ Export CSV ได้ทันที</p>
           <p class="text-xs font-semibold text-rose-400 mt-1"> AI มีสิทธิ์ผิดพลาด แอดมินควรตรวจทานแชททุกออเดอร์</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -761,7 +762,7 @@
         </div>
         <div class="px-4 py-3 border-t border-zinc-800/60 flex items-center justify-between text-xs opacity-75">
           <span id="entOrdersCountText">แสดง 0 รายการ</span>
-          <span class="font-mono text-[11px]">Source: orders-db.json</span>
+          <span class="text-[11px]">ข้อมูลบันทึกอัตโนมัติในเครื่อง</span>
         </div>
       </div>
     </section>
@@ -770,13 +771,13 @@
     <!-- VIEW 4: LIVE CATALOG & PRICE MANAGER (100% REAL PORT 4001 API) -->
     <!-- =================================================================== -->
     <section id="viewCatalogEnterprise" class="hidden flex-1 p-4 sm:p-6 w-full max-w-none mx-auto space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="sh-card px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
             <i data-lucide="gem" class="w-4 h-4 text-cyan-400 mr-1.5"></i><span>คลังสินค้า &amp; ราคา (Live Catalog DB)</span>
             <span class="badge-live">Live DB</span>
           </h2>
-          <p class="text-xs opacity-70 mt-1">เชื่อมต่อฐานข้อมูลจริง `/api/local-db/catalog` ที่ AI Sales Brain และเครื่องคิดเลขตีราคาใช้งานร่วมกัน</p>
+          <p class="text-xs opacity-70 mt-1">รายการสินค้าและราคาที่ผู้ช่วย AI และเครื่องคิดเลขตีราคาใช้งานร่วมกัน</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="ensureCatalogLoaded(true).then(renderLiveCatalogTable)" class="sh-btn-outline px-3 py-2 text-xs inline-flex items-center gap-1.5">
@@ -1271,7 +1272,7 @@
           <span class="p-2 rounded-xl bg-purple-500/20 text-purple-300 inline-flex items-center justify-center"><i data-lucide="flask-conical" class="w-4 h-4 shrink-0"></i></span>
           <div>
             <h3 class="text-sm font-bold">จำลองแชททดสอบสมอง AI (Sandbox Simulator)</h3>
-            <p class="text-[11px] text-purple-400">ยิงเข้า `/api/sandbox/simulate-chat` ของจริงโดยไม่กวน LINE/FB ลูกค้า</p>
+            <p class="text-[11px] text-purple-400">ทดสอบคุยกับสมอง AI จริงโดยไม่รบกวนแชท LINE / Facebook ของลูกค้า</p>
           </div>
         </div>
         <button type="button" onclick="closeSimulatorModal()" class="opacity-70 hover:opacity-100 text-sm p-1"><i data-lucide="x" class="w-4 h-4 shrink-0"></i></button>
@@ -1396,7 +1397,7 @@
       <div class="flex items-center justify-between border-b border-zinc-800/70 pb-3 shrink-0">
         <div>
           <h3 class="text-sm font-bold flex items-center gap-1.5"><i data-lucide="pencil" class="w-4 h-4 text-cyan-400 shrink-0"></i><span>แก้ไขข้อมูลสินค้าในคลัง (Local Catalog DB)</span></h3>
-          <p class="text-[11px] opacity-70 mt-0.5">บันทึกทับรายการเดิมผ่าน PUT /api/local-db/catalog/:id ทันที</p>
+          <p class="text-[11px] opacity-70 mt-0.5">แก้ไขแล้วบันทึกทับรายการเดิมได้ทันที</p>
         </div>
         <button type="button" onclick="closeEntEditCatalogModal()" class="opacity-70 hover:opacity-100 text-sm p-1"><i data-lucide="x" class="w-4 h-4 shrink-0"></i></button>
       </div>

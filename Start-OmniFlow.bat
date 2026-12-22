@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title OmniFlow Free Core v1.0.5 - 1-Click Launcher
+title OmniFlow Free Core v1.0.6 - 1-Click Launcher
 
 set "SCRIPT_DIR=%~dp0"
 set "GW_DIR=%SCRIPT_DIR%gateway"
@@ -21,9 +21,9 @@ set "NPM_CMD="
 if exist "%ROOT_DIR%node.exe" (
   set "NODE_EXE=%ROOT_DIR%node.exe"
   set "PATH=%ROOT_DIR%;%PATH%"
-) else if exist "%ROOT_DIR%node-runtime\node.exe" (
-  set "NODE_EXE=%ROOT_DIR%node-runtime\node.exe"
-  set "PATH=%ROOT_DIR%node-runtime;%PATH%"
+) else if exist "%GW_DIR%\node-runtime\node.exe" (
+  set "NODE_EXE=%GW_DIR%\node-runtime\node.exe"
+  set "PATH=%GW_DIR%\node-runtime;%PATH%"
 ) else (
   where node >nul 2>&1
   if not errorlevel 1 (
@@ -41,10 +41,10 @@ if defined NODE_EXE (
 
 if not defined NODE_EXE (
   echo [OmniFlow] Node.js 22.5+ not found. Downloading portable Node.js v22 runtime automatically...
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $zip=Join-Path $env:TEMP 'node-v22-win-x64.zip'; $dst=Join-Path $env:ROOT_DIR 'node-runtime'; Invoke-WebRequest -Uri 'https://nodejs.org/dist/v22.14.0/node-v22.14.0-win-x64.zip' -OutFile $zip -UseBasicParsing; Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force; if(Test-Path $dst){Remove-Item -Recurse -Force $dst}; Move-Item (Join-Path $env:TEMP 'node-v22.14.0-win-x64') $dst; Remove-Item $zip -Force"
-  if exist "%ROOT_DIR%node-runtime\node.exe" (
-    set "NODE_EXE=%ROOT_DIR%node-runtime\node.exe"
-    set "PATH=%ROOT_DIR%node-runtime;%PATH%"
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $zip=Join-Path $env:TEMP 'node-v22-win-x64.zip'; $dst=Join-Path $env:GW_DIR 'node-runtime'; Invoke-WebRequest -Uri 'https://nodejs.org/dist/v22.14.0/node-v22.14.0-win-x64.zip' -OutFile $zip -UseBasicParsing; Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force; if(Test-Path $dst){Remove-Item -Recurse -Force $dst}; Move-Item (Join-Path $env:TEMP 'node-v22.14.0-win-x64') $dst; Remove-Item $zip -Force"
+  if exist "%GW_DIR%\node-runtime\node.exe" (
+    set "NODE_EXE=%GW_DIR%\node-runtime\node.exe"
+    set "PATH=%GW_DIR%\node-runtime;%PATH%"
   )
 )
 
@@ -98,6 +98,13 @@ if not exist ".env" (
     pause
     exit /b 1
   )
+)
+
+if exist "%GW_DIR%\OmniFlow.exe" (
+  echo [OmniFlow] Launching OmniFlow.exe ^(System Tray + App Window^)...
+  start "" "%GW_DIR%\OmniFlow.exe"
+  popd
+  exit /b 0
 )
 
 echo [OmniFlow] Starting OmniFlow Free Core silently in background...

@@ -259,21 +259,33 @@ button:disabled {
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-/* Flow Builder 3-Stage View Mode (Normal / Wide / Fullscreen 100%) */
-body.v2-flow-view-wide #v2-viewport { max-width: none !important; width: 100% !important; padding: 0.25rem !important; }
-body.v2-flow-view-wide #v2FlowCanvasViewport { height: calc(100vh - 9.375rem) !important; }
-body.v2-flow-view-wide #v2FlowSidePane { max-height: calc(100vh - 9.375rem) !important; }
+/* Flow Builder 3-Stage View Mode (Auto-Fit Flexbox: Normal / Wide / Fullscreen 100%) */
+@media (min-width: 1024px) {
+  body:has(> div > #v2-viewport:not(.hidden) > .v2-flow-root > .v2-flow-grid) { height: 100vh; overflow: hidden; }
+  body:has(> div > #v2-viewport:not(.hidden) > .v2-flow-root > .v2-flow-grid) > div.min-h-screen { height: 100vh; min-height: 0; overflow: hidden; }
+  #v2-viewport:not(.hidden):has(> .v2-flow-root > .v2-flow-grid) {
+    display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+    padding-top: 0.75rem; padding-bottom: 0.75rem;
+  }
+  .v2-flow-root:has(> .v2-flow-grid) { flex: 1 1 0%; min-height: 0; }
+  .v2-flow-root:has(> .v2-flow-grid) > #v2FlowTrialBanner,
+  .v2-flow-root:has(> .v2-flow-grid) > #v2FlowToolbar { flex-shrink: 0; }
+  .v2-flow-grid { flex: 1 1 0%; min-height: 0; }
+  .v2-flow-grid > #v2FlowCanvasViewport,
+  .v2-flow-grid > #v2FlowSidePane { height: 100% !important; max-height: 100% !important; min-height: 0 !important; }
+}
+body.v2-flow-view-wide #v2-viewport { max-width: none !important; width: 100% !important; padding: 0.5rem !important; }
 body.v2-flow-view-fullscreen #enterpriseSidebar,
 body.v2-flow-view-fullscreen header.sh-header { display: none !important; }
 body.v2-flow-view-fullscreen #v2-viewport {
   position: fixed !important; inset: 0 !important; z-index: 45 !important;
+  display: flex !important; flex-direction: column !important; overflow-y: auto !important;
   width: 100vw !important; height: 100vh !important; max-width: none !important;
-  margin: 0 !important; padding: 0.75rem !important; overflow-y: auto !important;
+  margin: 0 !important; padding: 0.75rem !important;
   background: var(--bg-app, var(--bg-surface, #09090b)) !important;
 }
-body.v2-flow-view-fullscreen #v2FlowCanvasViewport { height: calc(100vh - 6rem) !important; }
-body.v2-flow-view-fullscreen #v2FlowSidePane { max-height: calc(100vh - 6rem) !important; }
 @media (min-width: 1024px) {
+  body.v2-flow-view-fullscreen #v2-viewport { overflow: hidden !important; }
   body.v2-flow-view-wide #v2FlowCanvasViewport,
   body.v2-flow-view-fullscreen #v2FlowCanvasViewport { grid-column: span 9 / span 9 !important; }
   body.v2-flow-view-wide #v2FlowSidePane,
