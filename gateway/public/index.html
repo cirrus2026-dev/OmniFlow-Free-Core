@@ -595,9 +595,16 @@
                   class="w-11 h-11 shrink-0 rounded-xl border border-slate-700 bg-slate-900/90 hover:bg-cyan-950/60 hover:border-cyan-400/60 text-slate-200 hover:text-cyan-300 flex items-center justify-center transition">
                   <i data-lucide="plus" class="w-5 h-5"></i>
                 </button>
-                <textarea id="chatReplyInput" rows="2" onkeydown="handleComposerKeydown(event)"
-                  placeholder="พิมพ์ข้อความตอบลูกค้าที่นี่... (กด Enter เพื่อส่ง, Shift+Enter ขึ้นบรรทัดใหม่ — ส่งแล้วระบบพักบอท 30 นาทีอัตโนมัติ)"
-                  class="sh-input flex-1 px-3.5 py-2.5 text-sm resize-none"></textarea>
+                <div class="relative flex-1 min-w-0 flex">
+                  <textarea id="chatReplyInput" rows="2" onkeydown="handleComposerKeydown(event)"
+                    placeholder="พิมพ์ข้อความตอบลูกค้าที่นี่... (กด Enter เพื่อส่ง, Shift+Enter ขึ้นบรรทัดใหม่ — ส่งแล้วระบบพักบอท 30 นาทีอัตโนมัติ)"
+                    class="sh-input w-full pr-10 px-3.5 py-2.5 text-sm leading-relaxed resize-none overflow-y-hidden"></textarea>
+                  <button id="chatComposerExpandBtn" type="button"
+                    title="ขยายช่องพิมพ์ข้อความยาว (Popup)" aria-label="ขยายช่องพิมพ์ข้อความยาว"
+                    class="hidden absolute top-1.5 right-1.5 z-10 w-7 h-7 rounded-lg border border-slate-600/80 bg-slate-900/90 hover:bg-cyan-950/70 hover:border-cyan-400/70 text-cyan-300 items-center justify-center shadow-sm transition">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
                 <button id="chatSendBtn" type="submit"
                   class="sh-btn-primary px-5 py-3 text-sm flex items-center gap-2 shrink-0">
                   <i data-lucide="send" class="w-4 h-4"></i>

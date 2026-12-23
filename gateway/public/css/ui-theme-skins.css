@@ -122,7 +122,7 @@ html[data-skin="clean-light"] .sh-subcard {
   border-color: var(--border-main, #cbd5e1);
   color: #0f172a !important;
 }
-html[data-skin="clean-light"] .text-white:not(.omni-mask-input),
+html[data-skin="clean-light"] .text-white:not(.omni-mask-input):not(.bg-rose-500),
 html[data-skin="clean-light"] .text-zinc-100,
 html[data-skin="clean-light"] .text-slate-100,
 html[data-skin="clean-light"] .text-slate-200 {

@@ -1,17 +1,17 @@
 {
   "product": "OmniFlow Standalone",
-  "version": "1.0.6",
+  "version": "1.0.8",
   "minSupportedVersion": "",
   "channel": "stable",
-  "releaseDate": "2026-12-22",
+  "releaseDate": "2026-12-23",
   "changelog": [
-    "ตัวเปิดแอป OmniFlow.exe ใหม่พร้อมไอคอนมุมจอและผ่านตรวจ Microsoft Defender",
-    "ปุ่มล็อกอิน Google 1 คลิก",
-    "Flow Builder พอดีจอและตัดดอกจันบอท",
-    "ปิดหน้าต่างอัตโนมัติเมื่อปิดจากไอคอนมุมจอ"
+    "หน้าล็อกอิน 4 แท็บแบบใหม่ (เข้าจากมือถือหรือวงแลนได้โดยไม่ติด Admin PIN) และแก้กล่องติ๊กหน้าสมัคร + หน้าต่าง Admin PIN กลางจอ",
+    "เพิ่มปุ่มออกจากระบบทั้งแถบซ้าย (รองรับโหมดพับ) และแถบบน พร้อมซ่อนกล่องคู่มือเริ่มต้นฝั่งพนักงาน",
+    "ย้อนป้ายแจ้งแชทยังไม่ตอบเป็นวงกลมแดงกะทัดรัด ตัวเลขสีขาวคมชัดในโหมดสว่าง",
+    "รวมระบบสต็อกต่ำ รายจ่ายรายวัน 7 หมวด และสรุปกำไรสุทธิหน้าแรก พร้อมคง OmniFlow.exe เดิมที่ผ่านตรวจ Microsoft Defender"
   ],
   "launcherUpdate": {
-    "version": "1.0.6",
+    "version": "1.0.8",
     "filename": "OmniFlow.exe.new",
     "sigFilename": "OmniFlow.exe.new.sig",
     "exeUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/OmniFlow.exe.new",
@@ -20,6 +20,6 @@
     "sigSha256": "f067131326b53dd315ca9523ac95e78532cbea90b3091f9d270e33c5a087a616",
     "size": 773632
   },
-  "patchUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/patches/omniflow-patch-v1.0.6.zip",
-  "sha256": "edbb693c8c1cc4863c40ebbd97de653ec8ae0f5a777518bb4edc59b17cdfee51"
+  "patchUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/patches/omniflow-patch-v1.0.8.zip",
+  "sha256": "df8c1d6e69eb9f5cb6ece7a568247dc678eb009f020c1e8cec3ae7530dec0e88"
 }
