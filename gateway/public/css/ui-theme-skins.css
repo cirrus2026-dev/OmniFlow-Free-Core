@@ -142,8 +142,23 @@ html[data-skin="clean-light"] .text-zinc-400 {
 }
 /* ฉากหลังมืดโปร่งแสงสำหรับ Backdrop ของหน้าต่าง Modal */
 #rwAdminSettingsModal,
-#omniThemeModal {
-  background-color: rgba(2, 6, 23, 0.78) !important;
+#omniThemeModal,
+#chatComposerModalOverlay {
+  background-color: rgba(2, 6, 23, 0.72) !important;
+}
+html[data-skin="clean-light"] #chatComposerModalOverlay [data-composer-card] {
+  background-color: var(--bg-surface, #ffffff) !important;
+  border-color: var(--border-main, #cbd5e1) !important;
+  color: var(--text-main, #0f172a) !important;
+}
+html[data-skin="clean-light"] #chatComposerModalTextarea {
+  background-color: var(--bg-input, #f8fafc) !important;
+  border-color: var(--border-main, #cbd5e1) !important;
+  color: var(--text-main, #0f172a) !important;
+}
+html[data-skin="clean-light"] #chatComposerModalOverlay [data-composer-collapse]:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
 }
 html[data-skin="clean-light"] .border-slate-800,
 html[data-skin="clean-light"] .border-slate-800\/90,

@@ -1,17 +1,17 @@
 {
   "product": "OmniFlow Standalone",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "minSupportedVersion": "",
   "channel": "stable",
-  "releaseDate": "2026-12-23",
+  "releaseDate": "2026-12-25",
   "changelog": [
-    "หน้าล็อกอิน 4 แท็บแบบใหม่ (เข้าจากมือถือหรือวงแลนได้โดยไม่ติด Admin PIN) และแก้กล่องติ๊กหน้าสมัคร + หน้าต่าง Admin PIN กลางจอ",
-    "เพิ่มปุ่มออกจากระบบทั้งแถบซ้าย (รองรับโหมดพับ) และแถบบน พร้อมซ่อนกล่องคู่มือเริ่มต้นฝั่งพนักงาน",
-    "ย้อนป้ายแจ้งแชทยังไม่ตอบเป็นวงกลมแดงกะทัดรัด ตัวเลขสีขาวคมชัดในโหมดสว่าง",
-    "รวมระบบสต็อกต่ำ รายจ่ายรายวัน 7 หมวด และสรุปกำไรสุทธิหน้าแรก พร้อมคง OmniFlow.exe เดิมที่ผ่านตรวจ Microsoft Defender"
+    "แก้บั๊กสำคัญ: กดลบ/แก้/เพิ่มออเดอร์ร้านสาขาที่ 2+ และสลับเปิด-ปิดบอทข้ามสาขาได้ปกติ (AP-104)",
+    "ระบบเปิดดูรหัสลับต้องยืนยัน Admin PIN ทุกช่อง (23 ช่องทางรวม Verify Token, AI Brain, SlipOK/EasySlip) พร้อมซ่อนอัตโนมัติใน 60 วินาที",
+    "ขยายการกู้คืนไฟล์ย้ายเครื่อง .omnibak เป็น 30 MB ตรงกับขาส่งออก และล้างข้อมูลเข้ารหัสค้างตอนย้ายเครื่อง",
+    "แก้บั๊กตัวติดตั้งย้ายไฟล์ Node ข้ามไดรฟ์ และคง OmniFlow.exe เดิมที่ผ่านตรวจ Microsoft Defender"
   ],
   "launcherUpdate": {
-    "version": "1.0.8",
+    "version": "1.0.9",
     "filename": "OmniFlow.exe.new",
     "sigFilename": "OmniFlow.exe.new.sig",
     "exeUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/OmniFlow.exe.new",
@@ -20,6 +20,6 @@
     "sigSha256": "f067131326b53dd315ca9523ac95e78532cbea90b3091f9d270e33c5a087a616",
     "size": 773632
   },
-  "patchUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/patches/omniflow-patch-v1.0.8.zip",
-  "sha256": "df8c1d6e69eb9f5cb6ece7a568247dc678eb009f020c1e8cec3ae7530dec0e88"
+  "patchUrl": "https://raw.githubusercontent.com/cirrus2026-dev/OmniFlow-Free-Core/main/patches/omniflow-patch-v1.0.9.zip",
+  "sha256": "513c2c6c51c0f72a2e204dde9e36f4f02f481eca5cf8768c613ac1c81090c7cf"
 }
