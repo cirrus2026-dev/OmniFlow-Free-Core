@@ -9,14 +9,14 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=4000
-      - ENABLE_SANDBOX_SIMULATOR=true
+      - ENABLE_SANDBOX_SIMULATOR=false
       - PRICE_GUARD_MODE=enforce
     ports:
       - "127.0.0.1:4003:4000"
     volumes:
       - ./data:/app/data
       - ./public:/app/public:ro
-      - ./src:/app/src
+      - ./src:/app/src:ro
       - ./images_web:/app/images_web
     extra_hosts:
       - "host.docker.internal:host-gateway"

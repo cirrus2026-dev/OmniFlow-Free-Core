@@ -417,8 +417,7 @@
     </main>
 
     <!-- =================================================================== -->
-    <!-- VIEW 2: OMNICHANNEL LIVE CHAT INBOX (100% REAL PORT 4001 LOGIC) -->
-    <!-- =================================================================== -->
+        <!-- =================================================================== -->
     <section id="viewInbox" class="hidden flex-1 p-0 w-full max-w-none mx-auto">
       <div id="inboxSplitContainer" class="sh-card rounded-none border-0 overflow-hidden flex flex-col lg:flex-row h-[calc(100vh-46px)] min-h-[560px]">
 
@@ -671,8 +670,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 3: LIVE ORDERS & CRM MANAGER (100% REAL PORT 4001 API) -->
-    <!-- =================================================================== -->
+        <!-- =================================================================== -->
     <section id="viewOrdersEnterprise" class="hidden flex-1 p-4 sm:p-6 w-full max-w-none mx-auto space-y-5">
       <div class="sh-card px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -736,8 +734,13 @@
             </ul>
             <div class="mt-2.5 pt-2 border-t text-[11px] omni-help-muted" style="border-color: var(--border-main, #27272a);">
               * สถานะ รอดำเนินการ / รอทวนยอด / ยกเลิก จะไม่สั่งหยุดบอทถาวร (แอดมินพิมพ์ตอบเองจะพักบอท 30 นาทีอัตโนมัติ)
+              <div class="mt-1">* <strong>รอทวนยอด</strong> คือรายการที่ลูกค้าฝากเบอร์ไว้ในแชท (ยังไม่กดยืนยันซื้อ) เปิด/ปิดการบันทึกอัตโนมัติได้ที่สวิตช์ข้างๆ</div>
             </div>
           </div>
+          <label id="entOrdersAutoLeadToggleWrap" class="hidden inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-orange-500/35 bg-orange-500/10 text-[11px] font-medium cursor-pointer select-none" title="เปิด: เก็บเบอร์ลูกค้าที่ยังไม่กดยืนยัน (หลังเงียบ 12 นาที, ขอส่วนลด, เช็กขนาด, ส่งไฟล์/แจ้งเคลม) เข้าตารางเป็นสถานะ 'รอทวนยอด' | ปิด: เข้าตารางเฉพาะยืนยันสั่งซื้อ, ส่งสลิป และแอดมินบันทึกเอง">
+            <input id="entOrdersAutoLeadCheckbox" type="checkbox" checked class="rounded border-orange-500/50 accent-orange-500" />
+            <span class="whitespace-nowrap">เก็บเบอร์ลูกค้าที่ยังไม่ยืนยันเข้าออเดอร์</span>
+          </label>
           <select id="entOrdersStatusFilter" onchange="renderLiveOrdersTable()" class="sh-input px-3 py-2 text-xs">
             <option value="ALL" class="bg-zinc-950 text-slate-200">สถานะทั้งหมด</option>
             <option value="pending" class="bg-zinc-950 text-amber-300">รอดำเนินการ (Pending)</option>
@@ -775,8 +778,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 4: LIVE CATALOG & PRICE MANAGER (100% REAL PORT 4001 API) -->
-    <!-- =================================================================== -->
+        <!-- =================================================================== -->
     <section id="viewCatalogEnterprise" class="hidden flex-1 p-4 sm:p-6 w-full max-w-none mx-auto space-y-5">
       <div class="sh-card px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -826,8 +828,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 5: 2-COLUMN ENTERPRISE SETTINGS (100% REAL PORT 4001 API) -->
-    <!-- =================================================================== -->
+        <!-- =================================================================== -->
     <section id="viewSettingsEnterprise" class="hidden flex-1 p-4 sm:p-6 w-full max-w-none mx-auto space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/70 pb-4">
         <div>
@@ -1270,8 +1271,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: SANDBOX CHAT SIMULATOR (REAL PORT 4001 AI TESTER) -->
-  <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
   <div id="sandboxSimulatorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="sh-card w-full max-w-lg p-6 space-y-4 shadow-2xl relative">
       <div class="flex items-center justify-between border-b border-zinc-800/70 pb-3">
@@ -1485,14 +1485,12 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- CORE JAVASCRIPT ENGINE (100% PORT 4001 API + GRIDSTACK + MULTI-SKIN) -->
-  <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
   <!-- Core & App UI Modules (Phase 14 Wave 5 — Chunk 1/2 + Chunk 2/2) -->
   <script type="module" src="/modules/ui-core-entry.mjs"></script>
   <script type="module" src="/modules/ui-app.mjs"></script>
 
-  <!-- Load Official Port 4001 Modules for 100% Full Ecosystem Compatibility -->
-  <script type="module" src="/modules/hover-preview-ui.js"></script>
+    <script type="module" src="/modules/hover-preview-ui.js"></script>
   <script type="module" src="/modules/image-lightbox-ui.js"></script>
   <script type="module" src="/modules/gallery-multi-select-ui.js"></script>
   <script type="module" src="/modules/gallery-view-mode.js"></script>
